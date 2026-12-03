@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Deutsch Daily">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Deutsch Daily · German vocabulary</title>
+<style>
+:root{color-scheme:light;--ink:#182923;--muted:#69766f;--green:#173b32;--mint:#e8f2eb;--paper:#f6f7f3;--line:#e1e7e1;--red:#a63d37;--redbg:#fff0ee;--gold:#a56b17;--goldbg:#fff5df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,select{font:inherit}button{cursor:pointer}
+.app{max-width:620px;margin:0 auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 16px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}
+h1{font-size:19px;margin:0;letter-spacing:-.4px}.sub{color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:white;color:var(--muted);font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#e9ede8;padding:4px;border-radius:14px;margin:6px 0 18px}
+.tab{border:0;background:transparent;border-radius:10px;padding:10px 4px;color:var(--muted);font-weight:650;font-size:13px}.tab.active{background:white;color:var(--green);box-shadow:0 1px 3px #142b1d12}
+.panel{display:none}.panel.active{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:12px}.stat b{display:block;font-size:21px;letter-spacing:-.5px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:7px;background:#e5eae4;border-radius:99px;overflow:hidden;margin:8px 0 17px}.progress>i{display:block;height:100%;background:#4b8a69;border-radius:99px;width:0;transition:width .2s}
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:13px}.controls select{min-width:0;flex:1;background:white;border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--ink)}
+.flashcard{background:white;border:1px solid var(--line);border-radius:24px;padding:25px 20px 21px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 24px #17291d08}
+.eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:750;color:var(--muted);text-transform:uppercase}
+.word{font-size:clamp(32px,8vw,46px);font-weight:760;letter-spacing:-1.6px;margin:16px 0 7px;overflow-wrap:anywhere}
+.hint{font-size:14px;color:var(--muted)}.answer{display:none;width:100%;margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}.answer.show{display:block}
+.translation{font-size:25px;font-weight:700;letter-spacing:-.5px}.meta{font-size:13px;color:var(--muted);margin-top:7px}.example{margin:17px 0 0;background:#f5f8f4;border-radius:13px;padding:12px;font-size:14px}.example em{display:block;color:var(--muted);font-style:normal;margin-top:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.btn{border:0;border-radius:13px;padding:14px 12px;font-weight:700}.btn.primary{background:var(--green);color:white;width:100%;margin-top:13px}.btn.missed{background:var(--redbg);color:var(--red)}.btn.got{background:var(--mint);color:#276344}.btn:disabled{opacity:.5;cursor:default}
+.smallrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:12px 2px 0}
+.section-title{font-size:18px;margin:4px 0 4px}.section-desc{font-size:13px;color:var(--muted);margin:0 0 15px}
+.goalbox,.installbox,.wordlist{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.goalrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.goalrow strong{font-size:24px}.goalrow label{font-size:13px;color:var(--muted)}
+input[type=number]{width:65px;border:1px solid var(--line);border-radius:9px;padding:7px}
+.listitem{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.listitem:last-child{border:0}.listitem small{display:block;color:var(--muted);font-size:12px}.tag{font-size:11px;color:var(--muted);background:#f1f3f0;padding:4px 7px;border-radius:7px;height:max-content;white-space:nowrap}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:5px}
+footer{text-align:center;color:#8a958e;font-size:11px;padding:20px 0 5px}
+@media(min-width:520px){.app{padding-left:26px;padding-right:26px}.flashcard{min-height:315px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">ä</div><div><h1>Deutsch Daily</h1><div class="sub">Small steps. Strong German.</div></div></div>
+ <div class="pill" id="duePill">0 due today</div>
+</header>
+<nav class="tabs" aria-label="Main navigation">
+ <button class="tab active" data-tab="study">Study</button><button class="tab" data-tab="progress">Progress</button><button class="tab" data-tab="words">Vocabulary</button>
+</nav>
+<section class="panel active" id="study">
+ <div class="stats">
+  <div class="stat"><b id="statDue">0</b><span>Due now</span></div>
+  <div class="stat"><b id="statLearned">0</b><span>In progress</span></div>
+  <div class="stat"><b id="statStreak">0</b><span>Cards today</span></div>
+ </div>
+ <div class="eyebrow" style="margin-bottom:5px">Daily goal <span id="goalLabel">10</span> cards</div>
+ <div class="progress"><i id="goalBar"></i></div>
+ <div class="controls">
+  <select id="levelSelect" aria-label="Choose level"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1">B1 · Intermediate</option><option value="ALL">All levels</option></select>
+  <select id="directionSelect" aria-label="Card direction"><option value="de-en">German → English</option><option value="en-de">English → German</option></select>
+ </div>
+ <div id="cardArea"></div>
+ <div class="smallrow"><span id="cardCount">Ready when you are</span><span id="levelLabel">A1 vocabulary</span></div>
+</section>
+<section class="panel" id="progress">
+ <h2 class="section-title">Your learning</h2><p class="section-desc">Your progress is saved on this device.</p>
+ <div class="stats">
+  <div class="stat"><b id="pReviewed">0</b><span>Reviewed</span></div><div class="stat"><b id="pMastered">0</b><span>Mastered</span></div><div class="stat"><b id="pMissed">0</b><span>Missed</span></div>
+ </div>
+ <div class="goalbox"><div class="goalrow"><div><label>Daily card goal</label><div><strong id="goalBig">10</strong> <span class="sub">cards per day</span></div></div><input id="goalInput" type="number" min="1" max="100" value="10" aria-label="Daily goal"></div><div class="sub" style="margin-top:8px">Change your target whenever you like.</div></div>
+ <div class="installbox"><b>Install on your iPhone</b><p class="section-desc" style="margin:5px 0 0">Once this app is hosted on a secure website, open it in Safari, tap Share, then Add to Home Screen.</p></div>
+ <button class="btn" id="resetBtn" style="background:#fff0ee;color:#a63d37;width:100%">Reset all progress</button>
+</section>
+<section class="panel" id="words">
+ <h2 class="section-title">Vocabulary library</h2><p class="section-desc">Starter collection · A1 to B1. Nouns include articles and plurals.</p>
+ <div class="controls"><select id="wordLevel"><option value="ALL">All levels</option><option>A1</option><option>A2</option><option>B1</option></select><select id="wordSort"><option value="alpha">A–Z</option><option value="level">Level</option></select></div>
+ <div class="wordlist" id="wordList"></div>
+</section>
+<footer>Deutsch Daily · Your personal German practice</footer>
+</div>
+<script>
+const WORDS = [
+{ id:"a1-01",l:"A1",de:"der Apfel",en:"apple",plural:"die Äpfel",ex:"Ich esse einen Apfel.",exen:"I am eating an apple."},
+{ id:"a1-02",l:"A1",de:"die Wohnung",en:"apartment / flat",plural:"die Wohnungen",ex:"Meine Wohnung ist klein.",exen:"My apartment is small."},
+{ id:"a1-03",l:"A1",de:"das Frühstück",en:"breakfast",plural:"die Frühstücke",ex:"Das Frühstück ist fertig.",exen:"Breakfast is ready."},
+{ id:"a1-04",l:"A1",de:"brauchen",en:"to need",ex:"Ich brauche deine Hilfe.",exen:"I need your help."},
+{ id:"a1-05",l:"A1",de:"fahren",en:"to go / travel (by vehicle)",ex:"Wir fahren mit dem Bus.",exen:"We are going by bus."},
+{ id:"a1-06",l:"A1",de:"freundlich",en:"friendly",ex:"Der Nachbar ist sehr freundlich.",exen:"The neighbour is very friendly."},
+{ id:"a1-07",l:"A1",de:"das Geschäft",en:"shop / store",plural:"die Geschäfte",ex:"Das Geschäft ist heute geschlossen.",exen:"The shop is closed today."},
+{ id:"a1-08",l:"A1",de:"heute",en:"today",ex:"Heute lerne ich Deutsch.",exen:"Today I am learning German."},
+{ id:"a1-09",l:"A1",de:"kaufen",en:"to buy",ex:"Ich kaufe ein Brot.",exen:"I am buying a loaf of bread."},
+{ id:"a1-10",l:"A1",de:"die Küche",en:"kitchen",plural:"die Küchen",ex:"Die Küche ist sehr hell.",exen:"The kitchen is very bright."},
+{ id:"a1-11",l:"A1",de:"langsam",en:"slow / slowly",ex:"Bitte sprechen Sie langsam.",exen:"Please speak slowly."},
+{ id:"a1-12",l:"A1",de:"der Schlüssel",en:"key",plural:"die Schlüssel",ex:"Wo ist mein Schlüssel?",exen:"Where is my key?"},
+{ id:"a1-13",l:"A1",de:"lernen",en:"to learn / study",ex:"Sie lernt jeden Tag Deutsch.",exen:"She studies German every day."},
+{ id:"a1-14",l:"A1",de:"das Wetter",en:"weather",ex:"Das Wetter ist heute schön.",exen:"The weather is nice today."},
+{ id:"a1-15",l:"A1",de:"zusammen",en:"together",ex:"Wir kochen zusammen.",exen:"We cook together."},
+{ id:"a2-01",l:"A2",de:"die Erfahrung",en:"experience",plural:"die Erfahrungen",ex:"Das war eine gute Erfahrung.",exen:"That was a good experience."},
+{ id:"a2-02",l:"A2",de:"vergessen",en:"to forget",ex:"Ich habe den Termin vergessen.",exen:"I forgot the appointment."},
+{ id:"a2-03",l:"A2",de:"die Einladung",en:"invitation",plural:"die Einladungen",ex:"Danke für die Einladung!",exen:"Thanks for the invitation!"},
+{ id:"a2-04",l:"A2",de:"umziehen",en:"to move house",ex:"Wir ziehen im Mai um.",exen:"We are moving house in May."},
+{ id:"a2-05",l:"A2",de:"die Gesundheit",en:"health",ex:"Gesundheit ist sehr wichtig.",exen:"Health is very important."},
+{ id:"a2-06",l:"A2",de:"sich interessieren für",en:"to be interested in",ex:"Ich interessiere mich für Musik.",exen:"I am interested in music."},
+{ id:"a2-07",l:"A2",de:"die Umgebung",en:"surroundings / area",plural:"die Umgebungen",ex:"Die Umgebung ist sehr ruhig.",exen:"The area is very quiet."},
+{ id:"a2-08",l:"A2",de:"pünktlich",en:"punctual / on time",ex:"Der Zug ist pünktlich.",exen:"The train is on time."},
+{ id:"a2-09",l:"A2",de:"die Möglichkeit",en:"possibility / opportunity",plural:"die Möglichkeiten",ex:"Gibt es eine andere Möglichkeit?",exen:"Is there another possibility?"},
+{ id:"a2-10",l:"A2",de:"teilnehmen an",en:"to take part in",ex:"Ich nehme an einem Kurs teil.",exen:"I am taking part in a course."},
+{ id:"a2-11",l:"A2",de:"die Nachricht",en:"message / news",plural:"die Nachrichten",ex:"Ich schreibe dir eine Nachricht.",exen:"I am writing you a message."},
+{ id:"a2-12",l:"A2",de:"wahrscheinlich",en:"probably",ex:"Er kommt wahrscheinlich später.",exen:"He will probably come later."},
+{ id:"a2-13",l:"A2",de:"sparen",en:"to save (money)",ex:"Wir sparen für ein Auto.",exen:"We are saving for a car."},
+{ id:"a2-14",l:"A2",de:"die Verspätung",en:"delay",plural:"die Verspätungen",ex:"Der Bus hat zehn Minuten Verspätung.",exen:"The bus is ten minutes late."},
+{ id:"a2-15",l:"A2",de:"unbedingt",en:"absolutely / definitely",ex:"Du musst das unbedingt probieren.",exen:"You absolutely must try that."},
+{ id:"b1-01",l:"B1",de:"sich entscheiden",en:"to decide",ex:"Ich muss mich heute entscheiden.",exen:"I have to make a decision today."},
+{ id:"b1-02",l:"B1",de:"die Herausforderung",en:"challenge",plural:"die Herausforderungen",ex:"Das ist eine große Herausforderung.",exen:"That is a big challenge."},
+{ id:"b1-03",l:"B1",de:"zuverlässig",en:"reliable",ex:"Sie ist sehr zuverlässig.",exen:"She is very reliable."},
+{ id:"b1-04",l:"B1",de:"die Voraussetzung",en:"requirement / prerequisite",plural:"die Voraussetzungen",ex:"Gute Sprachkenntnisse sind eine Voraussetzung.",exen:"Good language skills are a requirement."},
+{ id:"b1-05",l:"B1",de:"vermeiden",en:"to avoid",ex:"Wir sollten Fehler vermeiden.",exen:"We should avoid mistakes."},
+{ id:"b1-06",l:"B1",de:"die Beziehung",en:"relationship",plural:"die Beziehungen",ex:"Eine gute Beziehung braucht Vertrauen.",exen:"A good relationship needs trust."},
+{ id:"b1-07",l:"B1",de:"obwohl",en:"although",ex:"Obwohl es regnet, gehen wir spazieren.",exen:"Although it is raining, we are going for a walk."},
+{ id:"b1-08",l:"B1",de:"die Entscheidung",en:"decision",plural:"die Entscheidungen",ex:"Das war keine leichte Entscheidung.",exen:"That was not an easy decision."},
+{ id:"b1-09",l:"B1",de:"sich bemühen",en:"to make an effort",ex:"Ich bemühe mich, pünktlich zu sein.",exen:"I make an effort to be on time."},
+{ id:"b1-10",l:"B1",de:"die Umgebung",en:"environment / surroundings",plural:"die Umgebungen",ex:"Wir müssen unsere Umwelt schützen.",exen:"We must protect our environment."},
+{ id:"b1-11",l:"B1",de:"die Meinung",en:"opinion",plural:"die Meinungen",ex:"Meiner Meinung nach ist das richtig.",exen:"In my opinion, that is correct."},
+{ id:"b1-12",l:"B1",de:"die Gelegenheit",en:"opportunity",plural:"die Gelegenheiten",ex:"Das ist eine gute Gelegenheit.",exen:"That is a good opportunity."},
+{ id:"b1-13",l:"B1",de:"abhängig sein von",en:"to depend on",ex:"Das hängt vom Wetter ab.",exen:"That depends on the weather."},
+{ id:"b1-14",l:"B1",de:"die Entwicklung",en:"development",plural:"die Entwicklungen",ex:"Die Entwicklung geht schnell.",exen:"Development is happening quickly."},
+{ id:"b1-15",l:"B1",de:"berücksichtigen",en:"to take into account",ex:"Wir müssen alle Kosten berücksichtigen.",exen:"We have to take all costs into account."}
+];
+const KEY="deutschDaily_v1";
+const DAY=86400000;
+let state=loadState(),current=null,flipped=false,sessionSeen=0,sessionMissed=new Set(),sessionDone=new Set();
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{cards:{},goal:10,day:today(),todayCount:0,reviewed:0,missed:0,streak:0}}catch(e){return {cards:{},goal:10,day:today(),todayCount:0,reviewed:0,missed:0,streak:0}}}
+function today(){let d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function dailyReset(){if(state.day!==today()){state.day=today();state.todayCount=0;save()}}
+function record(w){return state.cards[w.id]||(state.cards[w.id]={box:0,due:0,seen:0,wrong:0,mastered:false})}
+function dueWords(){dailyReset();let lev=document.getElementById("levelSelect").value;return WORDS.filter(w=>(lev==="ALL"||w.l===lev)&&(!record(w).due||record(w).due<=Date.now()))}
+function nextCard(){let list=dueWords();if(!list.length){current=null;renderCard();return}list.sort((a,b)=>{let aa=record(a),bb=record(b);return (aa.due||0)-(bb.due||0)});current=list[0];flipped=false;renderCard()}
+function renderCard(){
+ const area=document.getElementById("cardArea");
+ if(!current){area.innerHTML='<div class="flashcard"><div class="empty"><b>All caught up! 🎉</b>No cards are due in this level right now. Come back later, or choose another level.</div></div>';document.getElementById("cardCount").textContent="Session complete";return}
+ const dir=document.getElementById("directionSelect").value,front=dir==="de-en"?current.de:current.en,back=dir==="de-en"?current.en:current.de;
+ area.innerHTML=`<div class="flashcard"><div class="eyebrow">${current.l} · ${flipped?"ANSWER":"WHAT DOES THIS MEAN?"}</div><div class="word">${esc(front)}</div><div class="hint">${flipped?"":"Try to remember before revealing the answer."}</div><div class="answer ${flipped?"show":""}"><div class="translation">${esc(back)}</div>${current.plural?`<div class="meta">Plural: ${esc(current.plural)}</div>`:""}<div class="example"><b>${esc(current.ex)}</b><em>${esc(current.exen)}</em></div></div></div>${flipped?'<div class="actions"><button class="btn missed" id="missBtn">✕ Missed it</button><button class="btn got" id="gotBtn">✓ Got it</button></div>':'<button class="btn primary" id="showBtn">Show answer</button>'}`;
+ document.getElementById("showBtn")?.addEventListener("click",()=>{flipped=true;renderCard()});
+ document.getElementById("missBtn")?.addEventListener("click",()=>answer(false));
+ document.getElementById("gotBtn")?.addEventListener("click",()=>answer(true));
+ document.getElementById("cardCount").textContent=`${sessionSeen} reviewed this session`;
+}
+function answer(correct){
+ let r=record(current);r.seen++;state.reviewed++;state.todayCount++;sessionSeen++;
+ if(correct){r.box=Math.min(6,r.box+1);r.wrong=Math.max(0,r.wrong-1);r.mastered=r.box>=5;r.due=Date.now()+[1,3,7,14,30,60][r.box-1]*DAY;sessionDone.add(current.id)}
+ else{r.box=0;r.wrong++;r.mastered=false;r.due=Date.now()+2*60*1000;state.missed++;sessionMissed.add(current.id)}
+ save();updateStats();nextCard();
+}
+function updateStats(){
+ dailyReset();let due=dueWords().length,all=WORDS.filter(w=>state.cards[w.id]?.seen>0).length,mastered=WORDS.filter(w=>state.cards[w.id]?.mastered).length;
+ document.getElementById("duePill").textContent=due+" due today";document.getElementById("statDue").textContent=due;document.getElementById("statLearned").textContent=all;document.getElementById("statStreak").textContent=state.todayCount;
+ document.getElementById("goalLabel").textContent=state.goal;document.getElementById("goalBar").style.width=Math.min(100,state.todayCount/state.goal*100)+"%";
+ document.getElementById("pReviewed").textContent=state.reviewed;document.getElementById("pMastered").textContent=mastered;document.getElementById("pMissed").textContent=state.missed;document.getElementById("goalBig").textContent=state.goal;document.getElementById("goalInput").value=state.goal;
+}
+function renderWords(){let lev=document.getElementById("wordLevel").value,sort=document.getElementById("wordSort").value;let a=WORDS.filter(w=>lev==="ALL"||w.l===lev);a.sort((x,y)=>sort==="alpha"?x.de.localeCompare(y.de):x.l.localeCompare(y.l)||x.de.localeCompare(y.de));document.getElementById("wordList").innerHTML=a.map(w=>`<div class="listitem"><div><b>${esc(w.de)}</b><small>${esc(w.en)}${w.plural?" · "+esc(w.plural):""}</small></div><span class="tag">${w.l}</span></div>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="words")renderWords()}));
+document.getElementById("levelSelect").addEventListener("change",()=>{sessionSeen=0;nextCard();updateStats()});
+document.getElementById("directionSelect").addEventListener("change",()=>{flipped=false;renderCard()});
+document.getElementById("wordLevel").addEventListener("change",renderWords);document.getElementById("wordSort").addEventListener("change",renderWords);
+document.getElementById("goalInput").addEventListener("change",e=>{state.goal=Math.max(1,Math.min(100,Number(e.target.value)||10));save();updateStats()});
+document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Delete all Deutsch Daily progress on this device?")){localStorage.removeItem(KEY);state=loadState();sessionSeen=0;updateStats();nextCard()}});
+updateStats();renderWords();nextCard();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
