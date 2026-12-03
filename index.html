@@ -27,6 +27,7 @@ h1{font-size:19px;margin:0;letter-spacing:-.4px}.sub{color:var(--muted);font-siz
 .progress{height:7px;background:#e5eae4;border-radius:99px;overflow:hidden;margin:8px 0 17px}.progress>i{display:block;height:100%;background:#4b8a69;border-radius:99px;width:0;transition:width .2s}
 .controls{display:flex;gap:8px;align-items:center;margin-bottom:13px}.controls select{min-width:0;flex:1;background:white;border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--ink)}
 .flashcard{background:white;border:1px solid var(--line);border-radius:24px;padding:25px 20px 21px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 24px #17291d08}
+.flashcard{cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .16s ease}.flashcard:active{transform:scale(.995)}.swipehint{text-align:center;color:var(--muted);font-size:12px;margin:9px 0 0}.swipehint b{color:var(--green)}
 .eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:750;color:var(--muted);text-transform:uppercase}
 .word{font-size:clamp(32px,8vw,46px);font-weight:760;letter-spacing:-1.6px;margin:16px 0 7px;overflow-wrap:anywhere}
 .hint{font-size:14px;color:var(--muted)}.answer{display:none;width:100%;margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}.answer.show{display:block}
@@ -5296,7 +5297,17 @@ function renderCard(){
  const area=document.getElementById("cardArea");
  if(!current){area.innerHTML='<div class="flashcard"><div class="empty"><b>All caught up! 🎉</b>No cards are due in this level right now. Come back later, or choose another level.</div></div>';document.getElementById("cardCount").textContent="Session complete";return}
  const dir=document.getElementById("directionSelect").value,front=dir==="de-en"?current.de:current.en,back=dir==="de-en"?current.en:current.de;
- area.innerHTML=`<div class="flashcard"><div class="eyebrow">${current.l} · ${flipped?"ANSWER":"WHAT DOES THIS MEAN?"}</div><div class="word">${esc(front)}</div><div class="hint">${flipped?"":"Try to remember before revealing the answer."}</div><div class="answer ${flipped?"show":""}"><div class="translation">${esc(back)}</div>${current.plural?`<div class="meta">Plural: ${esc(current.plural)}</div>`:""}${current.ex?`<div class="example"><b>${esc(current.ex)}</b><em>${esc(current.exen)}</em></div>`:""}</div></div>${flipped?'<div class="actions"><button class="btn missed" id="missBtn">✕ Missed it</button><button class="btn got" id="gotBtn">✓ Got it</button></div>':'<button class="btn primary" id="showBtn">Show answer</button>'}`;
+ area.innerHTML=`<div class="flashcard" id="activeFlashcard" role="button" tabindex="0" aria-label="${flipped?"Answer revealed. Swipe right if correct or left if missed.":"Tap to reveal the answer."}"><div class="eyebrow">${current.l} · ${flipped?"ANSWER":"WHAT DOES THIS MEAN?"}</div><div class="word">${esc(front)}</div><div class="hint">${flipped?"Swipe right if you knew it, left if you missed it.":"Tap the card to reveal the answer."}</div><div class="answer ${flipped?"show":""}"><div class="translation">${esc(back)}</div>${current.plural?`<div class="meta">Plural: ${esc(current.plural)}</div>`:""}${current.ex?`<div class="example"><b>${esc(current.ex)}</b><em>${esc(current.exen)}</em></div>`:""}</div></div><div class="swipehint">Swipe <b>←</b> missed · got it <b>→</b></div>${flipped?'<div class="actions"><button class="btn missed" id="missBtn">✕ Missed it</button><button class="btn got" id="gotBtn">✓ Got it</button></div>':'<button class="btn primary" id="showBtn">Show answer</button>'}`;
+ const card=document.getElementById("activeFlashcard");
+ card.addEventListener("click",()=>{if(!flipped){flipped=true;renderCard()}});
+ card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!flipped){flipped=true;renderCard()}}});
+ let swipeStart=null;
+ card.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"||e.pointerType==="pen")swipeStart={x:e.clientX,y:e.clientY};});
+ card.addEventListener("pointerup",e=>{
+  if(!swipeStart)return;
+  const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;
+  if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25){e.preventDefault();if(dx>0)answer(true);else answer(false);}
+ });
  document.getElementById("showBtn")?.addEventListener("click",()=>{flipped=true;renderCard()});
  document.getElementById("missBtn")?.addEventListener("click",()=>answer(false));
  document.getElementById("gotBtn")?.addEventListener("click",()=>answer(true));
@@ -5319,6 +5330,12 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="words")renderWords()}));
 document.getElementById("levelSelect").addEventListener("change",()=>{sessionSeen=0;nextCard();updateStats()});
 document.getElementById("directionSelect").addEventListener("change",()=>{flipped=false;renderCard()});
+document.addEventListener("keydown",e=>{
+ if(!current||["INPUT","SELECT","TEXTAREA","BUTTON"].includes(document.activeElement?.tagName))return;
+ if(e.key==="ArrowRight"){e.preventDefault();answer(true)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();answer(false)}
+ else if((e.key===" "||e.key==="Enter")&&!flipped){e.preventDefault();flipped=true;renderCard()}
+});
 document.getElementById("wordLevel").addEventListener("change",renderWords);document.getElementById("wordSort").addEventListener("change",renderWords);
 document.getElementById("goalInput").addEventListener("change",e=>{state.goal=Math.max(1,Math.min(100,Number(e.target.value)||10));save();updateStats()});
 document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Delete all Deutsch Daily progress on this device?")){localStorage.removeItem(KEY);state=loadState();sessionSeen=0;updateStats();nextCard()}});
