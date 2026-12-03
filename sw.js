@@ -1,4 +1,4 @@
-const CACHE_NAME = "deutsch-daily-v3";
+const CACHE_NAME = "deutsch-daily-v4";
 const APP_FILES = [
   "./",
   "./index.html",
