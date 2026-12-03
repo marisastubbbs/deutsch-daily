@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#f6f7f3",
   "theme_color": "#173b32",
-  "description": "A1–B1 German vocabulary flashcards with spaced repetition.",
+  "description": "An offline-ready German A1–B1 vocabulary flashcard trainer with spaced repetition.",
   "icons": [
     {
       "src": "icon-192.png",

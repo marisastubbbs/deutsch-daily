@@ -73,15 +73,15 @@ footer{text-align:center;color:#8a958e;font-size:11px;padding:20px 0 5px}
   <div class="stat"><b id="pReviewed">0</b><span>Reviewed</span></div><div class="stat"><b id="pMastered">0</b><span>Mastered</span></div><div class="stat"><b id="pMissed">0</b><span>Missed</span></div>
  </div>
  <div class="goalbox"><div class="goalrow"><div><label>Daily card goal</label><div><strong id="goalBig">10</strong> <span class="sub">cards per day</span></div></div><input id="goalInput" type="number" min="1" max="100" value="10" aria-label="Daily goal"></div><div class="sub" style="margin-top:8px">Change your target whenever you like.</div></div>
- <div class="installbox"><b>Install on your iPhone</b><p class="section-desc" style="margin:5px 0 0">Once this app is hosted on a secure website, open it in Safari, tap Share, then Add to Home Screen.</p></div>
+ <div class="installbox"><b>Offline use</b><p class="section-desc" id="offlineStatus" style="margin:5px 0 0">The app and vocabulary are cached on this device after the first successful online load. Open it once while online, then try Airplane Mode.</p></div><div class="installbox"><b>Install on your iPhone</b><p class="section-desc" style="margin:5px 0 0">Open the secure website in Safari, tap Share, then Add to Home Screen. After the first load, the app shell and all flashcards are available offline.</p></div>
  <button class="btn" id="resetBtn" style="background:#fff0ee;color:#a63d37;width:100%">Reset all progress</button>
 </section>
 <section class="panel" id="words">
- <h2 class="section-title">Vocabulary library</h2><p class="section-desc">Starter collection · A1 to B1. Nouns include articles and plurals.</p>
+ <h2 class="section-title">Vocabulary library</h2><p class="section-desc" id="vocabCount">826 cards · A1–B1 · Mixed-level study is randomized.</p>
  <div class="controls"><select id="wordLevel"><option value="ALL">All levels</option><option>A1</option><option>A2</option><option>B1</option></select><select id="wordSort"><option value="alpha">A–Z</option><option value="level">Level</option></select></div>
  <div class="wordlist" id="wordList"></div>
 </section>
-<footer>Deutsch Daily · Your personal German practice</footer>
+<footer>Deutsch Daily · 826-card A1–B1 vocabulary trainer</footer>
 </div>
 <script>
 const WORDS = [
@@ -129,8 +129,5159 @@ const WORDS = [
 { id:"b1-12",l:"B1",de:"die Gelegenheit",en:"opportunity",plural:"die Gelegenheiten",ex:"Das ist eine gute Gelegenheit.",exen:"That is a good opportunity."},
 { id:"b1-13",l:"B1",de:"abhängig sein von",en:"to depend on",ex:"Das hängt vom Wetter ab.",exen:"That depends on the weather."},
 { id:"b1-14",l:"B1",de:"die Entwicklung",en:"development",plural:"die Entwicklungen",ex:"Die Entwicklung geht schnell.",exen:"Development is happening quickly."},
-{ id:"b1-15",l:"B1",de:"berücksichtigen",en:"to take into account",ex:"Wir müssen alle Kosten berücksichtigen.",exen:"We have to take all costs into account."}
-];
+{ id:"b1-15",l:"B1",de:"berücksichtigen",en:"to take into account",ex:"Wir müssen alle Kosten berücksichtigen.",exen:"We have to take all costs into account."},
+{"id": "a1-extra-001", "l": "A1", "de": "die Familie", "en": "family", "plural": "die Familien", "ex": "", "exen": ""},
+{"id": "a1-extra-002", "l": "A1", "de": "der Vater", "en": "father", "plural": "die Väter", "ex": "", "exen": ""},
+{"id": "a1-extra-003", "l": "A1", "de": "die Mutter", "en": "mother", "plural": "die Mütter", "ex": "", "exen": ""},
+{"id": "a1-extra-004", "l": "A1", "de": "der Bruder", "en": "brother", "plural": "die Brüder", "ex": "", "exen": ""},
+{"id": "a1-extra-005", "l": "A1", "de": "die Schwester", "en": "sister", "plural": "die Schwestern", "ex": "", "exen": ""},
+{"id": "a1-extra-006", "l": "A1", "de": "das Kind", "en": "child", "plural": "die Kinder", "ex": "", "exen": ""},
+{"id": "a1-extra-007", "l": "A1", "de": "die Eltern", "en": "parents", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-008", "l": "A1", "de": "der Freund", "en": "friend", "plural": "die Freunde", "ex": "", "exen": ""},
+{"id": "a1-extra-009", "l": "A1", "de": "die Freundin", "en": "female friend / girlfriend", "plural": "die Freundinnen", "ex": "", "exen": ""},
+{"id": "a1-extra-010", "l": "A1", "de": "der Mann", "en": "man / husband", "plural": "die Männer", "ex": "", "exen": ""},
+{"id": "a1-extra-011", "l": "A1", "de": "die Frau", "en": "woman / wife", "plural": "die Frauen", "ex": "", "exen": ""},
+{"id": "a1-extra-012", "l": "A1", "de": "das Haus", "en": "house", "plural": "die Häuser", "ex": "", "exen": ""},
+{"id": "a1-extra-013", "l": "A1", "de": "das Zimmer", "en": "room", "plural": "die Zimmer", "ex": "", "exen": ""},
+{"id": "a1-extra-014", "l": "A1", "de": "das Bad", "en": "bathroom", "plural": "die Bäder", "ex": "", "exen": ""},
+{"id": "a1-extra-015", "l": "A1", "de": "der Garten", "en": "garden", "plural": "die Gärten", "ex": "", "exen": ""},
+{"id": "a1-extra-016", "l": "A1", "de": "der Tisch", "en": "table", "plural": "die Tische", "ex": "", "exen": ""},
+{"id": "a1-extra-017", "l": "A1", "de": "der Stuhl", "en": "chair", "plural": "die Stühle", "ex": "", "exen": ""},
+{"id": "a1-extra-018", "l": "A1", "de": "das Bett", "en": "bed", "plural": "die Betten", "ex": "", "exen": ""},
+{"id": "a1-extra-019", "l": "A1", "de": "die Tür", "en": "door", "plural": "die Türen", "ex": "", "exen": ""},
+{"id": "a1-extra-020", "l": "A1", "de": "das Fenster", "en": "window", "plural": "die Fenster", "ex": "", "exen": ""},
+{"id": "a1-extra-021", "l": "A1", "de": "die Lampe", "en": "lamp", "plural": "die Lampen", "ex": "", "exen": ""},
+{"id": "a1-extra-022", "l": "A1", "de": "der Computer", "en": "computer", "plural": "die Computer", "ex": "", "exen": ""},
+{"id": "a1-extra-023", "l": "A1", "de": "das Handy", "en": "mobile phone", "plural": "die Handys", "ex": "", "exen": ""},
+{"id": "a1-extra-024", "l": "A1", "de": "das Buch", "en": "book", "plural": "die Bücher", "ex": "", "exen": ""},
+{"id": "a1-extra-025", "l": "A1", "de": "die Zeitung", "en": "newspaper", "plural": "die Zeitungen", "ex": "", "exen": ""},
+{"id": "a1-extra-026", "l": "A1", "de": "der Bahnhof", "en": "train station", "plural": "die Bahnhöfe", "ex": "", "exen": ""},
+{"id": "a1-extra-027", "l": "A1", "de": "der Flughafen", "en": "airport", "plural": "die Flughäfen", "ex": "", "exen": ""},
+{"id": "a1-extra-028", "l": "A1", "de": "die Straße", "en": "street", "plural": "die Straßen", "ex": "", "exen": ""},
+{"id": "a1-extra-029", "l": "A1", "de": "das Auto", "en": "car", "plural": "die Autos", "ex": "", "exen": ""},
+{"id": "a1-extra-030", "l": "A1", "de": "das Fahrrad", "en": "bicycle", "plural": "die Fahrräder", "ex": "", "exen": ""},
+{"id": "a1-extra-031", "l": "A1", "de": "der Zug", "en": "train", "plural": "die Züge", "ex": "", "exen": ""},
+{"id": "a1-extra-032", "l": "A1", "de": "der Bus", "en": "bus", "plural": "die Busse", "ex": "", "exen": ""},
+{"id": "a1-extra-033", "l": "A1", "de": "die Fahrkarte", "en": "ticket", "plural": "die Fahrkarten", "ex": "", "exen": ""},
+{"id": "a1-extra-034", "l": "A1", "de": "der Supermarkt", "en": "supermarket", "plural": "die Supermärkte", "ex": "", "exen": ""},
+{"id": "a1-extra-035", "l": "A1", "de": "das Brot", "en": "bread", "plural": "die Brote", "ex": "", "exen": ""},
+{"id": "a1-extra-036", "l": "A1", "de": "die Milch", "en": "milk", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-037", "l": "A1", "de": "das Wasser", "en": "water", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-038", "l": "A1", "de": "der Kaffee", "en": "coffee", "plural": "die Kaffees", "ex": "", "exen": ""},
+{"id": "a1-extra-039", "l": "A1", "de": "der Tee", "en": "tea", "plural": "die Tees", "ex": "", "exen": ""},
+{"id": "a1-extra-040", "l": "A1", "de": "das Gemüse", "en": "vegetables", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-041", "l": "A1", "de": "das Obst", "en": "fruit", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-042", "l": "A1", "de": "die Banane", "en": "banana", "plural": "die Bananen", "ex": "", "exen": ""},
+{"id": "a1-extra-043", "l": "A1", "de": "die Kartoffel", "en": "potato", "plural": "die Kartoffeln", "ex": "", "exen": ""},
+{"id": "a1-extra-044", "l": "A1", "de": "das Fleisch", "en": "meat", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-045", "l": "A1", "de": "der Fisch", "en": "fish", "plural": "die Fische", "ex": "", "exen": ""},
+{"id": "a1-extra-046", "l": "A1", "de": "kochen", "en": "to cook", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-047", "l": "A1", "de": "trinken", "en": "to drink", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-048", "l": "A1", "de": "essen", "en": "to eat", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-049", "l": "A1", "de": "schlafen", "en": "to sleep", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-050", "l": "A1", "de": "aufstehen", "en": "to get up", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-051", "l": "A1", "de": "arbeiten", "en": "to work", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-052", "l": "A1", "de": "wohnen", "en": "to live / reside", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-053", "l": "A1", "de": "spielen", "en": "to play", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-054", "l": "A1", "de": "lesen", "en": "to read", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-055", "l": "A1", "de": "schreiben", "en": "to write", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-056", "l": "A1", "de": "sprechen", "en": "to speak", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-057", "l": "A1", "de": "hören", "en": "to hear / listen", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-058", "l": "A1", "de": "sehen", "en": "to see", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-059", "l": "A1", "de": "gehen", "en": "to go / walk", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-060", "l": "A1", "de": "kommen", "en": "to come", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-061", "l": "A1", "de": "bleiben", "en": "to stay", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-062", "l": "A1", "de": "machen", "en": "to do / make", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-063", "l": "A1", "de": "öffnen", "en": "to open", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-064", "l": "A1", "de": "schließen", "en": "to close", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-065", "l": "A1", "de": "bezahlen", "en": "to pay", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-066", "l": "A1", "de": "teuer", "en": "expensive", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-067", "l": "A1", "de": "billig", "en": "cheap", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-068", "l": "A1", "de": "schön", "en": "beautiful / nice", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-069", "l": "A1", "de": "müde", "en": "tired", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-070", "l": "A1", "de": "krank", "en": "ill / sick", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-071", "l": "A1", "de": "gesund", "en": "healthy", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-072", "l": "A1", "de": "hungrig", "en": "hungry", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-073", "l": "A1", "de": "durstig", "en": "thirsty", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-074", "l": "A1", "de": "wichtig", "en": "important", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-075", "l": "A1", "de": "oft", "en": "often", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-076", "l": "A1", "de": "manchmal", "en": "sometimes", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-077", "l": "A1", "de": "nie", "en": "never", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-078", "l": "A1", "de": "immer", "en": "always", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-079", "l": "A1", "de": "gestern", "en": "yesterday", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-080", "l": "A1", "de": "morgen", "en": "tomorrow", "plural": "", "ex": "", "exen": ""},
+{"id": "a1-extra-081", "l": "A1", "de": "die Uhr", "en": "clock / watch", "plural": "die Uhren", "ex": "", "exen": ""},
+{"id": "a1-extra-082", "l": "A1", "de": "die Woche", "en": "week", "plural": "die Wochen", "ex": "", "exen": ""},
+{"id": "a1-extra-083", "l": "A1", "de": "der Monat", "en": "month", "plural": "die Monate", "ex": "", "exen": ""},
+{"id": "a1-extra-084", "l": "A1", "de": "das Jahr", "en": "year", "plural": "die Jahre", "ex": "", "exen": ""},
+{"id": "a2-extra-001", "l": "A2", "de": "die Arbeitsstelle", "en": "job / workplace", "plural": "die Arbeitsstellen", "ex": "", "exen": ""},
+{"id": "a2-extra-002", "l": "A2", "de": "der Arbeitsplatz", "en": "workplace", "plural": "die Arbeitsplätze", "ex": "", "exen": ""},
+{"id": "a2-extra-003", "l": "A2", "de": "die Bewerbung", "en": "job application", "plural": "die Bewerbungen", "ex": "", "exen": ""},
+{"id": "a2-extra-004", "l": "A2", "de": "das Vorstellungsgespräch", "en": "job interview", "plural": "die Vorstellungsgespräche", "ex": "", "exen": ""},
+{"id": "a2-extra-005", "l": "A2", "de": "der Lebenslauf", "en": "CV / résumé", "plural": "die Lebensläufe", "ex": "", "exen": ""},
+{"id": "a2-extra-006", "l": "A2", "de": "die Fähigkeit", "en": "ability / skill", "plural": "die Fähigkeiten", "ex": "", "exen": ""},
+{"id": "a2-extra-007", "l": "A2", "de": "die Ausbildung", "en": "vocational training", "plural": "die Ausbildungen", "ex": "", "exen": ""},
+{"id": "a2-extra-008", "l": "A2", "de": "der Beruf", "en": "profession / occupation", "plural": "die Berufe", "ex": "", "exen": ""},
+{"id": "a2-extra-009", "l": "A2", "de": "die Weiterbildung", "en": "further training", "plural": "die Weiterbildungen", "ex": "", "exen": ""},
+{"id": "a2-extra-010", "l": "A2", "de": "die Freizeit", "en": "free time", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-011", "l": "A2", "de": "die Veranstaltung", "en": "event", "plural": "die Veranstaltungen", "ex": "", "exen": ""},
+{"id": "a2-extra-012", "l": "A2", "de": "der Verein", "en": "club / association", "plural": "die Vereine", "ex": "", "exen": ""},
+{"id": "a2-extra-013", "l": "A2", "de": "die Mitgliedschaft", "en": "membership", "plural": "die Mitgliedschaften", "ex": "", "exen": ""},
+{"id": "a2-extra-014", "l": "A2", "de": "die Anmeldung", "en": "registration", "plural": "die Anmeldungen", "ex": "", "exen": ""},
+{"id": "a2-extra-015", "l": "A2", "de": "die Reise", "en": "trip / journey", "plural": "die Reisen", "ex": "", "exen": ""},
+{"id": "a2-extra-016", "l": "A2", "de": "die Unterkunft", "en": "accommodation", "plural": "die Unterkünfte", "ex": "", "exen": ""},
+{"id": "a2-extra-017", "l": "A2", "de": "die Sehenswürdigkeit", "en": "sight / attraction", "plural": "die Sehenswürdigkeiten", "ex": "", "exen": ""},
+{"id": "a2-extra-018", "l": "A2", "de": "die Reiseversicherung", "en": "travel insurance", "plural": "die Reiseversicherungen", "ex": "", "exen": ""},
+{"id": "a2-extra-019", "l": "A2", "de": "die Krankheit", "en": "illness", "plural": "die Krankheiten", "ex": "", "exen": ""},
+{"id": "a2-extra-020", "l": "A2", "de": "die Untersuchung", "en": "medical examination", "plural": "die Untersuchungen", "ex": "", "exen": ""},
+{"id": "a2-extra-021", "l": "A2", "de": "das Medikament", "en": "medicine", "plural": "die Medikamente", "ex": "", "exen": ""},
+{"id": "a2-extra-022", "l": "A2", "de": "die Apotheke", "en": "pharmacy", "plural": "die Apotheken", "ex": "", "exen": ""},
+{"id": "a2-extra-023", "l": "A2", "de": "der Unfall", "en": "accident", "plural": "die Unfälle", "ex": "", "exen": ""},
+{"id": "a2-extra-024", "l": "A2", "de": "die Versicherung", "en": "insurance", "plural": "die Versicherungen", "ex": "", "exen": ""},
+{"id": "a2-extra-025", "l": "A2", "de": "die Rechnung", "en": "bill / invoice", "plural": "die Rechnungen", "ex": "", "exen": ""},
+{"id": "a2-extra-026", "l": "A2", "de": "die Überweisung", "en": "bank transfer / referral", "plural": "die Überweisungen", "ex": "", "exen": ""},
+{"id": "a2-extra-027", "l": "A2", "de": "das Konto", "en": "bank account", "plural": "die Konten", "ex": "", "exen": ""},
+{"id": "a2-extra-028", "l": "A2", "de": "die Miete", "en": "rent", "plural": "die Mieten", "ex": "", "exen": ""},
+{"id": "a2-extra-029", "l": "A2", "de": "der Vermieter", "en": "landlord", "plural": "die Vermieter", "ex": "", "exen": ""},
+{"id": "a2-extra-030", "l": "A2", "de": "die Nachbarin", "en": "female neighbour", "plural": "die Nachbarinnen", "ex": "", "exen": ""},
+{"id": "a2-extra-031", "l": "A2", "de": "der Umzug", "en": "move / relocation", "plural": "die Umzüge", "ex": "", "exen": ""},
+{"id": "a2-extra-032", "l": "A2", "de": "die Nebenkosten", "en": "additional housing costs", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-033", "l": "A2", "de": "die Umwelt", "en": "environment", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-034", "l": "A2", "de": "der Müll", "en": "rubbish / waste", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-035", "l": "A2", "de": "die Mülltonne", "en": "rubbish bin", "plural": "die Mülltonnen", "ex": "", "exen": ""},
+{"id": "a2-extra-036", "l": "A2", "de": "die Energie", "en": "energy", "plural": "die Energien", "ex": "", "exen": ""},
+{"id": "a2-extra-037", "l": "A2", "de": "der Strom", "en": "electricity / current", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-038", "l": "A2", "de": "der Vorschlag", "en": "suggestion", "plural": "die Vorschläge", "ex": "", "exen": ""},
+{"id": "a2-extra-039", "l": "A2", "de": "der Unterschied", "en": "difference", "plural": "die Unterschiede", "ex": "", "exen": ""},
+{"id": "a2-extra-040", "l": "A2", "de": "das Gespräch", "en": "conversation", "plural": "die Gespräche", "ex": "", "exen": ""},
+{"id": "a2-extra-041", "l": "A2", "de": "der Streit", "en": "argument / dispute", "plural": "die Streite", "ex": "", "exen": ""},
+{"id": "a2-extra-042", "l": "A2", "de": "die Lösung", "en": "solution", "plural": "die Lösungen", "ex": "", "exen": ""},
+{"id": "a2-extra-043", "l": "A2", "de": "erklären", "en": "to explain", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-044", "l": "A2", "de": "beschreiben", "en": "to describe", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-045", "l": "A2", "de": "sich erinnern an", "en": "to remember", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-046", "l": "A2", "de": "sich freuen auf", "en": "to look forward to", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-047", "l": "A2", "de": "sich ärgern über", "en": "to be annoyed about", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-048", "l": "A2", "de": "absagen", "en": "to cancel", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-049", "l": "A2", "de": "vereinbaren", "en": "to arrange / agree", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-050", "l": "A2", "de": "verschieben", "en": "to postpone", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-051", "l": "A2", "de": "empfehlen", "en": "to recommend", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-052", "l": "A2", "de": "vergleichen", "en": "to compare", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-053", "l": "A2", "de": "bestellen", "en": "to order", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-054", "l": "A2", "de": "abholen", "en": "to pick up", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-055", "l": "A2", "de": "zurückgeben", "en": "to return an item", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-056", "l": "A2", "de": "bequem", "en": "comfortable", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-057", "l": "A2", "de": "unbequem", "en": "uncomfortable", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-058", "l": "A2", "de": "zufrieden", "en": "satisfied", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-059", "l": "A2", "de": "unzufrieden", "en": "dissatisfied", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-060", "l": "A2", "de": "möglich", "en": "possible", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-061", "l": "A2", "de": "unmöglich", "en": "impossible", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-062", "l": "A2", "de": "gefährlich", "en": "dangerous", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-063", "l": "A2", "de": "sicher", "en": "safe / certain", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-064", "l": "A2", "de": "besonders", "en": "special / particularly", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-065", "l": "A2", "de": "normalerweise", "en": "normally", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-066", "l": "A2", "de": "deshalb", "en": "therefore", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-067", "l": "A2", "de": "trotzdem", "en": "nevertheless", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-068", "l": "A2", "de": "während", "en": "while / during", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-069", "l": "A2", "de": "seitdem", "en": "since then", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-070", "l": "A2", "de": "zuerst", "en": "first", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-071", "l": "A2", "de": "danach", "en": "afterwards", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-072", "l": "A2", "de": "endlich", "en": "finally", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-073", "l": "A2", "de": "leider", "en": "unfortunately", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-074", "l": "A2", "de": "vielleicht", "en": "perhaps / maybe", "plural": "", "ex": "", "exen": ""},
+{"id": "a2-extra-075", "l": "A2", "de": "mindestens", "en": "at least", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-001", "l": "B1", "de": "die Verantwortung", "en": "responsibility", "plural": "die Verantwortungen", "ex": "", "exen": ""},
+{"id": "b1-extra-002", "l": "B1", "de": "die Veränderung", "en": "change", "plural": "die Veränderungen", "ex": "", "exen": ""},
+{"id": "b1-extra-003", "l": "B1", "de": "die Kenntnis", "en": "knowledge", "plural": "die Kenntnisse", "ex": "", "exen": ""},
+{"id": "b1-extra-004", "l": "B1", "de": "die Gesellschaft", "en": "society", "plural": "die Gesellschaften", "ex": "", "exen": ""},
+{"id": "b1-extra-005", "l": "B1", "de": "die Bevölkerung", "en": "population", "plural": "die Bevölkerungen", "ex": "", "exen": ""},
+{"id": "b1-extra-006", "l": "B1", "de": "die Mehrheit", "en": "majority", "plural": "die Mehrheiten", "ex": "", "exen": ""},
+{"id": "b1-extra-007", "l": "B1", "de": "die Minderheit", "en": "minority", "plural": "die Minderheiten", "ex": "", "exen": ""},
+{"id": "b1-extra-008", "l": "B1", "de": "die Regierung", "en": "government", "plural": "die Regierungen", "ex": "", "exen": ""},
+{"id": "b1-extra-009", "l": "B1", "de": "die Maßnahme", "en": "measure / action", "plural": "die Maßnahmen", "ex": "", "exen": ""},
+{"id": "b1-extra-010", "l": "B1", "de": "die Regelung", "en": "regulation / arrangement", "plural": "die Regelungen", "ex": "", "exen": ""},
+{"id": "b1-extra-011", "l": "B1", "de": "das Gesetz", "en": "law", "plural": "die Gesetze", "ex": "", "exen": ""},
+{"id": "b1-extra-012", "l": "B1", "de": "die Sicherheit", "en": "safety / security", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-013", "l": "B1", "de": "die Freiheit", "en": "freedom", "plural": "die Freiheiten", "ex": "", "exen": ""},
+{"id": "b1-extra-014", "l": "B1", "de": "die Bildung", "en": "education", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-015", "l": "B1", "de": "die Forschung", "en": "research", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-016", "l": "B1", "de": "die Wissenschaft", "en": "science", "plural": "die Wissenschaften", "ex": "", "exen": ""},
+{"id": "b1-extra-017", "l": "B1", "de": "die Kündigung", "en": "termination / resignation", "plural": "die Kündigungen", "ex": "", "exen": ""},
+{"id": "b1-extra-018", "l": "B1", "de": "die Arbeitsbedingung", "en": "working condition", "plural": "die Arbeitsbedingungen", "ex": "", "exen": ""},
+{"id": "b1-extra-019", "l": "B1", "de": "die Arbeitslosigkeit", "en": "unemployment", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-020", "l": "B1", "de": "die Leistung", "en": "performance / achievement", "plural": "die Leistungen", "ex": "", "exen": ""},
+{"id": "b1-extra-021", "l": "B1", "de": "der Erfolg", "en": "success", "plural": "die Erfolge", "ex": "", "exen": ""},
+{"id": "b1-extra-022", "l": "B1", "de": "der Misserfolg", "en": "failure", "plural": "die Misserfolge", "ex": "", "exen": ""},
+{"id": "b1-extra-023", "l": "B1", "de": "die Umweltverschmutzung", "en": "environmental pollution", "plural": "die Umweltverschmutzungen", "ex": "", "exen": ""},
+{"id": "b1-extra-024", "l": "B1", "de": "der Klimawandel", "en": "climate change", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-025", "l": "B1", "de": "die Nachhaltigkeit", "en": "sustainability", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-026", "l": "B1", "de": "die Verschwendung", "en": "waste", "plural": "die Verschwendungen", "ex": "", "exen": ""},
+{"id": "b1-extra-027", "l": "B1", "de": "die Ressource", "en": "resource", "plural": "die Ressourcen", "ex": "", "exen": ""},
+{"id": "b1-extra-028", "l": "B1", "de": "die Ernährung", "en": "nutrition", "plural": "die Ernährungen", "ex": "", "exen": ""},
+{"id": "b1-extra-029", "l": "B1", "de": "die Bewegung", "en": "movement / exercise", "plural": "die Bewegungen", "ex": "", "exen": ""},
+{"id": "b1-extra-030", "l": "B1", "de": "die Gewohnheit", "en": "habit", "plural": "die Gewohnheiten", "ex": "", "exen": ""},
+{"id": "b1-extra-031", "l": "B1", "de": "die Sucht", "en": "addiction", "plural": "die Süchte", "ex": "", "exen": ""},
+{"id": "b1-extra-032", "l": "B1", "de": "die Kommunikation", "en": "communication", "plural": "die Kommunikationen", "ex": "", "exen": ""},
+{"id": "b1-extra-033", "l": "B1", "de": "das Missverständnis", "en": "misunderstanding", "plural": "die Missverständnisse", "ex": "", "exen": ""},
+{"id": "b1-extra-034", "l": "B1", "de": "die Rücksicht", "en": "consideration", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-035", "l": "B1", "de": "das Vertrauen", "en": "trust", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-036", "l": "B1", "de": "der Konflikt", "en": "conflict", "plural": "die Konflikte", "ex": "", "exen": ""},
+{"id": "b1-extra-037", "l": "B1", "de": "der Kompromiss", "en": "compromise", "plural": "die Kompromisse", "ex": "", "exen": ""},
+{"id": "b1-extra-038", "l": "B1", "de": "der Zusammenhang", "en": "connection / context", "plural": "die Zusammenhänge", "ex": "", "exen": ""},
+{"id": "b1-extra-039", "l": "B1", "de": "der Einfluss", "en": "influence", "plural": "die Einflüsse", "ex": "", "exen": ""},
+{"id": "b1-extra-040", "l": "B1", "de": "ermöglichen", "en": "to make possible", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-041", "l": "B1", "de": "verhindern", "en": "to prevent", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-042", "l": "B1", "de": "behaupten", "en": "to claim / assert", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-043", "l": "B1", "de": "überzeugen", "en": "to convince", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-044", "l": "B1", "de": "beeinflussen", "en": "to influence", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-045", "l": "B1", "de": "sich entscheiden für", "en": "to decide in favour of", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-046", "l": "B1", "de": "abhängen von", "en": "to depend on", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-047", "l": "B1", "de": "sich bewerben um", "en": "to apply for", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-048", "l": "B1", "de": "sich beschweren über", "en": "to complain about", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-049", "l": "B1", "de": "vorschlagen", "en": "to suggest", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-050", "l": "B1", "de": "feststellen", "en": "to determine / notice", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-051", "l": "B1", "de": "entwickeln", "en": "to develop", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-052", "l": "B1", "de": "zunehmen", "en": "to increase / gain weight", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-053", "l": "B1", "de": "abnehmen", "en": "to decrease / lose weight", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-054", "l": "B1", "de": "sich verändern", "en": "to change", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-055", "l": "B1", "de": "unterstützen", "en": "to support", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-056", "l": "B1", "de": "selbstständig", "en": "independent / self-employed", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-057", "l": "B1", "de": "verfügbar", "en": "available", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-058", "l": "B1", "de": "notwendig", "en": "necessary", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-059", "l": "B1", "de": "wesentlich", "en": "essential", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-060", "l": "B1", "de": "geeignet", "en": "suitable", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-061", "l": "B1", "de": "verantwortlich", "en": "responsible", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-062", "l": "B1", "de": "unterschiedlich", "en": "different / varied", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-063", "l": "B1", "de": "allerdings", "en": "however", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-064", "l": "B1", "de": "währenddessen", "en": "meanwhile", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-065", "l": "B1", "de": "inzwischen", "en": "in the meantime", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-066", "l": "B1", "de": "außerdem", "en": "besides / furthermore", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-067", "l": "B1", "de": "folglich", "en": "consequently", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-068", "l": "B1", "de": "einerseits", "en": "on the one hand", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-069", "l": "B1", "de": "andererseits", "en": "on the other hand", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-070", "l": "B1", "de": "sobald", "en": "as soon as", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-071", "l": "B1", "de": "solange", "en": "as long as", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-072", "l": "B1", "de": "falls", "en": "in case / if", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-073", "l": "B1", "de": "trotz", "en": "despite", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-074", "l": "B1", "de": "innerhalb", "en": "within", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-075", "l": "B1", "de": "außerhalb", "en": "outside of", "plural": "", "ex": "", "exen": ""},
+{"id": "b1-extra-076", "l": "B1", "de": "die Fähigkeit", "en": "ability / skill", "plural": "die Fähigkeiten", "ex": "", "exen": ""}
+,
+[
+{
+"id": "bulk-a1-0001",
+"l": "A1",
+"de": "der Abend",
+"en": "evening",
+"plural": "die Abende",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0002",
+"l": "A1",
+"de": "der Anfang",
+"en": "beginning",
+"plural": "die Anfänge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0003",
+"l": "A1",
+"de": "die Angst",
+"en": "fear",
+"plural": "die Ängste",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0004",
+"l": "A1",
+"de": "die Antwort",
+"en": "answer",
+"plural": "die Antworten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0005",
+"l": "A1",
+"de": "der Apfelkuchen",
+"en": "apple cake",
+"plural": "die Apfelkuchen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0006",
+"l": "A1",
+"de": "die Arbeit",
+"en": "work",
+"plural": "die Arbeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0007",
+"l": "A1",
+"de": "der Arm",
+"en": "arm",
+"plural": "die Arme",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0008",
+"l": "A1",
+"de": "die Bäckerei",
+"en": "bakery",
+"plural": "die Bäckereien",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0009",
+"l": "A1",
+"de": "der Ball",
+"en": "ball",
+"plural": "die Bälle",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0010",
+"l": "A1",
+"de": "die Bank",
+"en": "bank / bench",
+"plural": "die Banken / Bänke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0011",
+"l": "A1",
+"de": "der Bauch",
+"en": "stomach",
+"plural": "die Bäuche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0012",
+"l": "A1",
+"de": "der Baum",
+"en": "tree",
+"plural": "die Bäume",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0013",
+"l": "A1",
+"de": "das Bein",
+"en": "leg",
+"plural": "die Beine",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0014",
+"l": "A1",
+"de": "das Beispiel",
+"en": "example",
+"plural": "die Beispiele",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0015",
+"l": "A1",
+"de": "der Berg",
+"en": "mountain",
+"plural": "die Berge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0016",
+"l": "A1",
+"de": "der Bescheid",
+"en": "official notice",
+"plural": "die Bescheide",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0017",
+"l": "A1",
+"de": "der Besuch",
+"en": "visit",
+"plural": "die Besuche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0018",
+"l": "A1",
+"de": "das Bild",
+"en": "picture",
+"plural": "die Bilder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0019",
+"l": "A1",
+"de": "die Birne",
+"en": "pear",
+"plural": "die Birnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0020",
+"l": "A1",
+"de": "das Blatt",
+"en": "leaf / sheet",
+"plural": "die Blätter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0021",
+"l": "A1",
+"de": "die Blume",
+"en": "flower",
+"plural": "die Blumen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0022",
+"l": "A1",
+"de": "der Boden",
+"en": "floor / ground",
+"plural": "die Böden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0023",
+"l": "A1",
+"de": "der Brief",
+"en": "letter",
+"plural": "die Briefe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0024",
+"l": "A1",
+"de": "die Brille",
+"en": "glasses",
+"plural": "die Brillen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0025",
+"l": "A1",
+"de": "die Butter",
+"en": "butter",
+"plural": "die Butter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0026",
+"l": "A1",
+"de": "der Busfahrer",
+"en": "bus driver",
+"plural": "die Busfahrer",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0027",
+"l": "A1",
+"de": "die Chefin",
+"en": "female boss",
+"plural": "die Chefinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0028",
+"l": "A1",
+"de": "die Dame",
+"en": "lady",
+"plural": "die Damen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0029",
+"l": "A1",
+"de": "der Dank",
+"en": "thanks",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0030",
+"l": "A1",
+"de": "die Decke",
+"en": "ceiling / blanket",
+"plural": "die Decken",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0031",
+"l": "A1",
+"de": "der Dienstag",
+"en": "Tuesday",
+"plural": "die Dienstage",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0032",
+"l": "A1",
+"de": "die Dose",
+"en": "can / tin",
+"plural": "die Dosen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0033",
+"l": "A1",
+"de": "der Drucker",
+"en": "printer",
+"plural": "die Drucker",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0034",
+"l": "A1",
+"de": "die Ecke",
+"en": "corner",
+"plural": "die Ecken",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0035",
+"l": "A1",
+"de": "der Ehemann",
+"en": "husband",
+"plural": "die Ehemänner",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0036",
+"l": "A1",
+"de": "die Ehefrau",
+"en": "wife",
+"plural": "die Ehefrauen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0037",
+"l": "A1",
+"de": "das Ei",
+"en": "egg",
+"plural": "die Eier",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0038",
+"l": "A1",
+"de": "der Eingang",
+"en": "entrance",
+"plural": "die Eingänge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0039",
+"l": "A1",
+"de": "der Einkauf",
+"en": "shopping",
+"plural": "die Einkäufe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0040",
+"l": "A1",
+"de": "der Einwohner",
+"en": "resident",
+"plural": "die Einwohner",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0041",
+"l": "A1",
+"de": "das Ende",
+"en": "end",
+"plural": "die Enden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0042",
+"l": "A1",
+"de": "die Entschuldigung",
+"en": "apology",
+"plural": "die Entschuldigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0043",
+"l": "A1",
+"de": "die Erde",
+"en": "earth / soil",
+"plural": "die Erden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0044",
+"l": "A1",
+"de": "die Farbe",
+"en": "colour",
+"plural": "die Farben",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0045",
+"l": "A1",
+"de": "der Fehler",
+"en": "mistake",
+"plural": "die Fehler",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0046",
+"l": "A1",
+"de": "der Fernseher",
+"en": "television",
+"plural": "die Fernseher",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0047",
+"l": "A1",
+"de": "die Firma",
+"en": "company",
+"plural": "die Firmen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0048",
+"l": "A1",
+"de": "die Flasche",
+"en": "bottle",
+"plural": "die Flaschen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0049",
+"l": "A1",
+"de": "der Fluss",
+"en": "river",
+"plural": "die Flüsse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0050",
+"l": "A1",
+"de": "die Frage",
+"en": "question",
+"plural": "die Fragen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0051",
+"l": "A1",
+"de": "der Fuß",
+"en": "foot",
+"plural": "die Füße",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0052",
+"l": "A1",
+"de": "der Fußboden",
+"en": "floor",
+"plural": "die Fußböden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0053",
+"l": "A1",
+"de": "das Gebäude",
+"en": "building",
+"plural": "die Gebäude",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0054",
+"l": "A1",
+"de": "das Geld",
+"en": "money",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0055",
+"l": "A1",
+"de": "das Geschenk",
+"en": "present",
+"plural": "die Geschenke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0056",
+"l": "A1",
+"de": "das Gesicht",
+"en": "face",
+"plural": "die Gesichter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0057",
+"l": "A1",
+"de": "das Getränk",
+"en": "drink",
+"plural": "die Getränke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0058",
+"l": "A1",
+"de": "das Glas",
+"en": "glass",
+"plural": "die Gläser",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0059",
+"l": "A1",
+"de": "das Glück",
+"en": "luck / happiness",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0060",
+"l": "A1",
+"de": "der Großvater",
+"en": "grandfather",
+"plural": "die Großväter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0061",
+"l": "A1",
+"de": "die Großmutter",
+"en": "grandmother",
+"plural": "die Großmütter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0062",
+"l": "A1",
+"de": "die Gruppe",
+"en": "group",
+"plural": "die Gruppen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0063",
+"l": "A1",
+"de": "die Haltestelle",
+"en": "stop (bus/tram)",
+"plural": "die Haltestellen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0064",
+"l": "A1",
+"de": "die Hand",
+"en": "hand",
+"plural": "die Hände",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0065",
+"l": "A1",
+"de": "die Hausaufgabe",
+"en": "homework",
+"plural": "die Hausaufgaben",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0066",
+"l": "A1",
+"de": "der Hausmeister",
+"en": "caretaker",
+"plural": "die Hausmeister",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0067",
+"l": "A1",
+"de": "die Hauptstadt",
+"en": "capital city",
+"plural": "die Hauptstädte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0068",
+"l": "A1",
+"de": "das Heft",
+"en": "notebook",
+"plural": "die Hefte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0069",
+"l": "A1",
+"de": "die Heimat",
+"en": "home / homeland",
+"plural": "die Heimaten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0070",
+"l": "A1",
+"de": "die Hilfe",
+"en": "help",
+"plural": "die Hilfen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0071",
+"l": "A1",
+"de": "der Himmel",
+"en": "sky",
+"plural": "die Himmel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0072",
+"l": "A1",
+"de": "die Hose",
+"en": "trousers",
+"plural": "die Hosen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0073",
+"l": "A1",
+"de": "das Hotel",
+"en": "hotel",
+"plural": "die Hotels",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0074",
+"l": "A1",
+"de": "der Hund",
+"en": "dog",
+"plural": "die Hunde",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0075",
+"l": "A1",
+"de": "der Hunger",
+"en": "hunger",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0076",
+"l": "A1",
+"de": "die Information",
+"en": "information",
+"plural": "die Informationen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0077",
+"l": "A1",
+"de": "die Insel",
+"en": "island",
+"plural": "die Inseln",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0078",
+"l": "A1",
+"de": "die Jacke",
+"en": "jacket",
+"plural": "die Jacken",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0079",
+"l": "A1",
+"de": "der Januar",
+"en": "January",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0080",
+"l": "A1",
+"de": "der Job",
+"en": "job",
+"plural": "die Jobs",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0081",
+"l": "A1",
+"de": "der Kalender",
+"en": "calendar",
+"plural": "die Kalender",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0082",
+"l": "A1",
+"de": "die Karte",
+"en": "card / map",
+"plural": "die Karten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0083",
+"l": "A1",
+"de": "der Käse",
+"en": "cheese",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0084",
+"l": "A1",
+"de": "die Kasse",
+"en": "cash desk",
+"plural": "die Kassen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0085",
+"l": "A1",
+"de": "die Katze",
+"en": "cat",
+"plural": "die Katzen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0086",
+"l": "A1",
+"de": "der Kindergarten",
+"en": "kindergarten",
+"plural": "die Kindergärten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0087",
+"l": "A1",
+"de": "das Kino",
+"en": "cinema",
+"plural": "die Kinos",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0088",
+"l": "A1",
+"de": "die Kirche",
+"en": "church",
+"plural": "die Kirchen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0089",
+"l": "A1",
+"de": "die Kleidung",
+"en": "clothing",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0090",
+"l": "A1",
+"de": "der Kollege",
+"en": "colleague",
+"plural": "die Kollegen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0091",
+"l": "A1",
+"de": "die Kollegin",
+"en": "female colleague",
+"plural": "die Kolleginnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0092",
+"l": "A1",
+"de": "der Kopf",
+"en": "head",
+"plural": "die Köpfe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0093",
+"l": "A1",
+"de": "der Körper",
+"en": "body",
+"plural": "die Körper",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0094",
+"l": "A1",
+"de": "das Krankenhaus",
+"en": "hospital",
+"plural": "die Krankenhäuser",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0095",
+"l": "A1",
+"de": "der Kuchen",
+"en": "cake",
+"plural": "die Kuchen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0096",
+"l": "A1",
+"de": "der Kunde",
+"en": "customer",
+"plural": "die Kunden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0097",
+"l": "A1",
+"de": "die Kundin",
+"en": "female customer",
+"plural": "die Kundinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0098",
+"l": "A1",
+"de": "der Kurs",
+"en": "course",
+"plural": "die Kurse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0099",
+"l": "A1",
+"de": "das Land",
+"en": "country",
+"plural": "die Länder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0100",
+"l": "A1",
+"de": "die Landschaft",
+"en": "landscape",
+"plural": "die Landschaften",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0101",
+"l": "A1",
+"de": "das Leben",
+"en": "life",
+"plural": "die Leben",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0102",
+"l": "A1",
+"de": "das Lebensmittel",
+"en": "food item",
+"plural": "die Lebensmittel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0103",
+"l": "A1",
+"de": "der Lehrer",
+"en": "teacher",
+"plural": "die Lehrer",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0104",
+"l": "A1",
+"de": "die Lehrerin",
+"en": "female teacher",
+"plural": "die Lehrerinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0105",
+"l": "A1",
+"de": "die Leute",
+"en": "people",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0106",
+"l": "A1",
+"de": "die Liebe",
+"en": "love",
+"plural": "die Lieben",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0107",
+"l": "A1",
+"de": "das Licht",
+"en": "light",
+"plural": "die Lichter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0108",
+"l": "A1",
+"de": "das Lied",
+"en": "song",
+"plural": "die Lieder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0109",
+"l": "A1",
+"de": "die Luft",
+"en": "air",
+"plural": "die Lüfte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0110",
+"l": "A1",
+"de": "die Mama",
+"en": "mum",
+"plural": "die Mamas",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0111",
+"l": "A1",
+"de": "der Markt",
+"en": "market",
+"plural": "die Märkte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0112",
+"l": "A1",
+"de": "die Maus",
+"en": "mouse",
+"plural": "die Mäuse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0113",
+"l": "A1",
+"de": "das Meer",
+"en": "sea",
+"plural": "die Meere",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0114",
+"l": "A1",
+"de": "der Mensch",
+"en": "human being",
+"plural": "die Menschen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0115",
+"l": "A1",
+"de": "der Mittwoch",
+"en": "Wednesday",
+"plural": "die Mittwoche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0116",
+"l": "A1",
+"de": "das Möbel",
+"en": "piece of furniture",
+"plural": "die Möbel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0117",
+"l": "A1",
+"de": "der Morgen",
+"en": "morning",
+"plural": "die Morgen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0118",
+"l": "A1",
+"de": "das Motorrad",
+"en": "motorcycle",
+"plural": "die Motorräder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0119",
+"l": "A1",
+"de": "der Mund",
+"en": "mouth",
+"plural": "die Münder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0120",
+"l": "A1",
+"de": "die Musik",
+"en": "music",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0121",
+"l": "A1",
+"de": "der Nachbar",
+"en": "neighbour",
+"plural": "die Nachbarn",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0122",
+"l": "A1",
+"de": "der Nachmittag",
+"en": "afternoon",
+"plural": "die Nachmittage",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0123",
+"l": "A1",
+"de": "der Name",
+"en": "name",
+"plural": "die Namen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0124",
+"l": "A1",
+"de": "die Nase",
+"en": "nose",
+"plural": "die Nasen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0125",
+"l": "A1",
+"de": "die Natur",
+"en": "nature",
+"plural": "die Naturen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0126",
+"l": "A1",
+"de": "die Nummer",
+"en": "number",
+"plural": "die Nummern",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0127",
+"l": "A1",
+"de": "das Ohr",
+"en": "ear",
+"plural": "die Ohren",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0128",
+"l": "A1",
+"de": "der Onkel",
+"en": "uncle",
+"plural": "die Onkel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0129",
+"l": "A1",
+"de": "der Ort",
+"en": "place",
+"plural": "die Orte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0130",
+"l": "A1",
+"de": "das Papier",
+"en": "paper",
+"plural": "die Papiere",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0131",
+"l": "A1",
+"de": "der Park",
+"en": "park",
+"plural": "die Parks",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0132",
+"l": "A1",
+"de": "die Party",
+"en": "party",
+"plural": "die Partys",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0133",
+"l": "A1",
+"de": "der Pass",
+"en": "passport",
+"plural": "die Pässe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0134",
+"l": "A1",
+"de": "die Pause",
+"en": "break",
+"plural": "die Pausen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0135",
+"l": "A1",
+"de": "der Plan",
+"en": "plan",
+"plural": "die Pläne",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0136",
+"l": "A1",
+"de": "der Platz",
+"en": "place / square",
+"plural": "die Plätze",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0137",
+"l": "A1",
+"de": "die Polizei",
+"en": "police",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0138",
+"l": "A1",
+"de": "die Post",
+"en": "post office / mail",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0139",
+"l": "A1",
+"de": "das Problem",
+"en": "problem",
+"plural": "die Probleme",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0140",
+"l": "A1",
+"de": "das Radio",
+"en": "radio",
+"plural": "die Radios",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0141",
+"l": "A1",
+"de": "der Raum",
+"en": "room",
+"plural": "die Räume",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0142",
+"l": "A1",
+"de": "das Rathaus",
+"en": "town hall",
+"plural": "die Rathäuser",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0143",
+"l": "A1",
+"de": "der Regen",
+"en": "rain",
+"plural": "die Regen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0144",
+"l": "A1",
+"de": "das Restaurant",
+"en": "restaurant",
+"plural": "die Restaurants",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0145",
+"l": "A1",
+"de": "die Richtung",
+"en": "direction",
+"plural": "die Richtungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0146",
+"l": "A1",
+"de": "der Rock",
+"en": "skirt",
+"plural": "die Röcke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0147",
+"l": "A1",
+"de": "der Rücken",
+"en": "back",
+"plural": "die Rücken",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0148",
+"l": "A1",
+"de": "die Sache",
+"en": "thing / matter",
+"plural": "die Sachen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0149",
+"l": "A1",
+"de": "der Saft",
+"en": "juice",
+"plural": "die Säfte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0150",
+"l": "A1",
+"de": "der Salat",
+"en": "salad",
+"plural": "die Salate",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0151",
+"l": "A1",
+"de": "der Satz",
+"en": "sentence",
+"plural": "die Sätze",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0152",
+"l": "A1",
+"de": "die Schule",
+"en": "school",
+"plural": "die Schulen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0153",
+"l": "A1",
+"de": "der Schüler",
+"en": "pupil",
+"plural": "die Schüler",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0154",
+"l": "A1",
+"de": "die Schülerin",
+"en": "female pupil",
+"plural": "die Schülerinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0155",
+"l": "A1",
+"de": "der Schuh",
+"en": "shoe",
+"plural": "die Schuhe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0156",
+"l": "A1",
+"de": "das Schwimmbad",
+"en": "swimming pool",
+"plural": "die Schwimmbäder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0157",
+"l": "A1",
+"de": "die Seite",
+"en": "page / side",
+"plural": "die Seiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0158",
+"l": "A1",
+"de": "der Sohn",
+"en": "son",
+"plural": "die Söhne",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0159",
+"l": "A1",
+"de": "die Sonne",
+"en": "sun",
+"plural": "die Sonnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0160",
+"l": "A1",
+"de": "der Sonntag",
+"en": "Sunday",
+"plural": "die Sonntage",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0161",
+"l": "A1",
+"de": "das Spiel",
+"en": "game",
+"plural": "die Spiele",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0162",
+"l": "A1",
+"de": "der Sport",
+"en": "sport",
+"plural": "die Sportarten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0163",
+"l": "A1",
+"de": "die Sprache",
+"en": "language",
+"plural": "die Sprachen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0164",
+"l": "A1",
+"de": "die Stadt",
+"en": "city",
+"plural": "die Städte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0165",
+"l": "A1",
+"de": "der Stadtplan",
+"en": "city map",
+"plural": "die Stadtpläne",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0166",
+"l": "A1",
+"de": "die Stelle",
+"en": "position / place",
+"plural": "die Stellen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0167",
+"l": "A1",
+"de": "der Student",
+"en": "student",
+"plural": "die Studenten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0168",
+"l": "A1",
+"de": "die Studentin",
+"en": "female student",
+"plural": "die Studentinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0169",
+"l": "A1",
+"de": "die Stunde",
+"en": "hour / lesson",
+"plural": "die Stunden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0170",
+"l": "A1",
+"de": "die Suppe",
+"en": "soup",
+"plural": "die Suppen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0171",
+"l": "A1",
+"de": "der Tag",
+"en": "day",
+"plural": "die Tage",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0172",
+"l": "A1",
+"de": "die Tasche",
+"en": "bag",
+"plural": "die Taschen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0173",
+"l": "A1",
+"de": "das Taxi",
+"en": "taxi",
+"plural": "die Taxis",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0174",
+"l": "A1",
+"de": "das Telefon",
+"en": "telephone",
+"plural": "die Telefone",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0175",
+"l": "A1",
+"de": "der Termin",
+"en": "appointment",
+"plural": "die Termine",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0176",
+"l": "A1",
+"de": "der Text",
+"en": "text",
+"plural": "die Texte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0177",
+"l": "A1",
+"de": "das Tier",
+"en": "animal",
+"plural": "die Tiere",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0178",
+"l": "A1",
+"de": "die Tochter",
+"en": "daughter",
+"plural": "die Töchter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0179",
+"l": "A1",
+"de": "die Toilette",
+"en": "toilet",
+"plural": "die Toiletten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0180",
+"l": "A1",
+"de": "die Tomate",
+"en": "tomato",
+"plural": "die Tomaten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0181",
+"l": "A1",
+"de": "die Treppe",
+"en": "stairs",
+"plural": "die Treppen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0182",
+"l": "A1",
+"de": "der Urlaub",
+"en": "holiday",
+"plural": "die Urlaube",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0183",
+"l": "A1",
+"de": "der Verkäufer",
+"en": "salesperson",
+"plural": "die Verkäufer",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0184",
+"l": "A1",
+"de": "die Verkäuferin",
+"en": "female salesperson",
+"plural": "die Verkäuferinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0185",
+"l": "A1",
+"de": "der Verkehr",
+"en": "traffic",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0186",
+"l": "A1",
+"de": "das Verkehrsmittel",
+"en": "means of transport",
+"plural": "die Verkehrsmittel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0187",
+"l": "A1",
+"de": "der Vogel",
+"en": "bird",
+"plural": "die Vögel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0188",
+"l": "A1",
+"de": "die Vorsicht",
+"en": "caution",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0189",
+"l": "A1",
+"de": "die Wand",
+"en": "wall",
+"plural": "die Wände",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0190",
+"l": "A1",
+"de": "die Waschmaschine",
+"en": "washing machine",
+"plural": "die Waschmaschinen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0191",
+"l": "A1",
+"de": "der Weg",
+"en": "way / path",
+"plural": "die Wege",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0192",
+"l": "A1",
+"de": "das Wochenende",
+"en": "weekend",
+"plural": "die Wochenenden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0193",
+"l": "A1",
+"de": "die Welt",
+"en": "world",
+"plural": "die Welten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0194",
+"l": "A1",
+"de": "der Wind",
+"en": "wind",
+"plural": "die Winde",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0195",
+"l": "A1",
+"de": "die Wohnungstür",
+"en": "apartment door",
+"plural": "die Wohnungstüren",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0196",
+"l": "A1",
+"de": "das Wort",
+"en": "word",
+"plural": "die Wörter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0197",
+"l": "A1",
+"de": "die Zahl",
+"en": "number",
+"plural": "die Zahlen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0198",
+"l": "A1",
+"de": "die Zeit",
+"en": "time",
+"plural": "die Zeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0199",
+"l": "A1",
+"de": "der Zucker",
+"en": "sugar",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a1-0200",
+"l": "A1",
+"de": "die Zukunft",
+"en": "future",
+"plural": "die Zukünfte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0001",
+"l": "A2",
+"de": "die Absicht",
+"en": "intention",
+"plural": "die Absichten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0002",
+"l": "A2",
+"de": "der Abschnitt",
+"en": "section",
+"plural": "die Abschnitte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0003",
+"l": "A2",
+"de": "der Abschluss",
+"en": "qualification / conclusion",
+"plural": "die Abschlüsse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0004",
+"l": "A2",
+"de": "die Adresse",
+"en": "address",
+"plural": "die Adressen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0005",
+"l": "A2",
+"de": "die Änderung",
+"en": "change",
+"plural": "die Änderungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0006",
+"l": "A2",
+"de": "die Anreise",
+"en": "journey there",
+"plural": "die Anreisen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0007",
+"l": "A2",
+"de": "die Anzeige",
+"en": "advertisement / notice",
+"plural": "die Anzeigen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0008",
+"l": "A2",
+"de": "der Antrag",
+"en": "application",
+"plural": "die Anträge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0009",
+"l": "A2",
+"de": "die Arbeitszeit",
+"en": "working hours",
+"plural": "die Arbeitszeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0010",
+"l": "A2",
+"de": "der Aufenthalt",
+"en": "stay",
+"plural": "die Aufenthalte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0011",
+"l": "A2",
+"de": "die Aufgabe",
+"en": "task",
+"plural": "die Aufgaben",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0012",
+"l": "A2",
+"de": "der Ausflug",
+"en": "excursion",
+"plural": "die Ausflüge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0013",
+"l": "A2",
+"de": "die Ausnahme",
+"en": "exception",
+"plural": "die Ausnahmen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0014",
+"l": "A2",
+"de": "die Auswahl",
+"en": "selection",
+"plural": "die Auswahlen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0015",
+"l": "A2",
+"de": "die Aussicht",
+"en": "view / prospect",
+"plural": "die Aussichten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0016",
+"l": "A2",
+"de": "die Autobahn",
+"en": "motorway",
+"plural": "die Autobahnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0017",
+"l": "A2",
+"de": "der Ausweis",
+"en": "identity card",
+"plural": "die Ausweise",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0018",
+"l": "A2",
+"de": "die Bedienung",
+"en": "service / operation",
+"plural": "die Bedienungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0019",
+"l": "A2",
+"de": "die Bedingung",
+"en": "condition",
+"plural": "die Bedingungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0020",
+"l": "A2",
+"de": "der Bedarf",
+"en": "need / demand",
+"plural": "die Bedarfe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0021",
+"l": "A2",
+"de": "die Bedeutung",
+"en": "meaning / importance",
+"plural": "die Bedeutungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0022",
+"l": "A2",
+"de": "die Beratung",
+"en": "consultation",
+"plural": "die Beratungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0023",
+"l": "A2",
+"de": "der Bereich",
+"en": "area / field",
+"plural": "die Bereiche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0024",
+"l": "A2",
+"de": "die Beschreibung",
+"en": "description",
+"plural": "die Beschreibungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0025",
+"l": "A2",
+"de": "die Besprechung",
+"en": "meeting",
+"plural": "die Besprechungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0026",
+"l": "A2",
+"de": "die Bestellung",
+"en": "order",
+"plural": "die Bestellungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0027",
+"l": "A2",
+"de": "der Bewerber",
+"en": "applicant",
+"plural": "die Bewerber",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0028",
+"l": "A2",
+"de": "die Bitte",
+"en": "request",
+"plural": "die Bitten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0029",
+"l": "A2",
+"de": "der Briefkasten",
+"en": "letterbox",
+"plural": "die Briefkästen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0030",
+"l": "A2",
+"de": "der Bürger",
+"en": "citizen",
+"plural": "die Bürger",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0031",
+"l": "A2",
+"de": "die Bürgerin",
+"en": "female citizen",
+"plural": "die Bürgerinnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0032",
+"l": "A2",
+"de": "die Chance",
+"en": "chance",
+"plural": "die Chancen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0033",
+"l": "A2",
+"de": "der Durchschnitt",
+"en": "average",
+"plural": "die Durchschnitte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0034",
+"l": "A2",
+"de": "die Durchsage",
+"en": "announcement",
+"plural": "die Durchsagen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0035",
+"l": "A2",
+"de": "der Eindruck",
+"en": "impression",
+"plural": "die Eindrücke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0036",
+"l": "A2",
+"de": "die Einführung",
+"en": "introduction",
+"plural": "die Einführungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0037",
+"l": "A2",
+"de": "die Einrichtung",
+"en": "facility / furnishing",
+"plural": "die Einrichtungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0038",
+"l": "A2",
+"de": "die Einteilung",
+"en": "division / schedule",
+"plural": "die Einteilungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0039",
+"l": "A2",
+"de": "die Empfehlung",
+"en": "recommendation",
+"plural": "die Empfehlungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0040",
+"l": "A2",
+"de": "das Ergebnis",
+"en": "result",
+"plural": "die Ergebnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0041",
+"l": "A2",
+"de": "die Erklärung",
+"en": "explanation",
+"plural": "die Erklärungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0042",
+"l": "A2",
+"de": "die Erlaubnis",
+"en": "permission",
+"plural": "die Erlaubnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0043",
+"l": "A2",
+"de": "die Ermäßigung",
+"en": "discount",
+"plural": "die Ermäßigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0044",
+"l": "A2",
+"de": "die Eröffnung",
+"en": "opening",
+"plural": "die Eröffnungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0045",
+"l": "A2",
+"de": "der Ersatz",
+"en": "replacement",
+"plural": "die Ersatzteile",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0046",
+"l": "A2",
+"de": "die Ersparnis",
+"en": "saving",
+"plural": "die Ersparnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0047",
+"l": "A2",
+"de": "die Erwartung",
+"en": "expectation",
+"plural": "die Erwartungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0048",
+"l": "A2",
+"de": "die Erziehung",
+"en": "upbringing / education",
+"plural": "die Erziehungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0049",
+"l": "A2",
+"de": "die Fahrt",
+"en": "journey / ride",
+"plural": "die Fahrten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0050",
+"l": "A2",
+"de": "der Fahrplan",
+"en": "timetable",
+"plural": "die Fahrpläne",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0051",
+"l": "A2",
+"de": "die Feier",
+"en": "celebration",
+"plural": "die Feiern",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0052",
+"l": "A2",
+"de": "die Ferien",
+"en": "holiday / vacation",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0053",
+"l": "A2",
+"de": "die Festplatte",
+"en": "hard drive",
+"plural": "die Festplatten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0054",
+"l": "A2",
+"de": "die Flucht",
+"en": "escape",
+"plural": "die Fluchten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0055",
+"l": "A2",
+"de": "die Folge",
+"en": "consequence / episode",
+"plural": "die Folgen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0056",
+"l": "A2",
+"de": "die Förderung",
+"en": "support / funding",
+"plural": "die Förderungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0057",
+"l": "A2",
+"de": "die Forderung",
+"en": "demand",
+"plural": "die Forderungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0058",
+"l": "A2",
+"de": "die Fortbildung",
+"en": "further training",
+"plural": "die Fortbildungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0059",
+"l": "A2",
+"de": "die Führung",
+"en": "tour / management",
+"plural": "die Führungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0060",
+"l": "A2",
+"de": "die Gebühr",
+"en": "fee",
+"plural": "die Gebühren",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0061",
+"l": "A2",
+"de": "die Gemeinschaft",
+"en": "community",
+"plural": "die Gemeinschaften",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0062",
+"l": "A2",
+"de": "die Genehmigung",
+"en": "approval",
+"plural": "die Genehmigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0063",
+"l": "A2",
+"de": "die Gerechtigkeit",
+"en": "justice",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0064",
+"l": "A2",
+"de": "das Gericht",
+"en": "court / dish",
+"plural": "die Gerichte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0065",
+"l": "A2",
+"de": "die Geschichte",
+"en": "history / story",
+"plural": "die Geschichten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0066",
+"l": "A2",
+"de": "die Grenze",
+"en": "border",
+"plural": "die Grenzen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0067",
+"l": "A2",
+"de": "der Grund",
+"en": "reason / ground",
+"plural": "die Gründe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0068",
+"l": "A2",
+"de": "die Grundlage",
+"en": "basis",
+"plural": "die Grundlagen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0069",
+"l": "A2",
+"de": "die Hälfte",
+"en": "half",
+"plural": "die Hälften",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0070",
+"l": "A2",
+"de": "der Haushalt",
+"en": "household / budget",
+"plural": "die Haushalte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0071",
+"l": "A2",
+"de": "die Heizung",
+"en": "heating",
+"plural": "die Heizungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0072",
+"l": "A2",
+"de": "die Herkunft",
+"en": "origin",
+"plural": "die Herkünfte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0073",
+"l": "A2",
+"de": "die Hilfeleistung",
+"en": "assistance",
+"plural": "die Hilfeleistungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0074",
+"l": "A2",
+"de": "der Hinweis",
+"en": "hint / notice",
+"plural": "die Hinweise",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0075",
+"l": "A2",
+"de": "die Hoffnung",
+"en": "hope",
+"plural": "die Hoffnungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0076",
+"l": "A2",
+"de": "die Initiative",
+"en": "initiative",
+"plural": "die Initiativen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0077",
+"l": "A2",
+"de": "die Jahreszeit",
+"en": "season",
+"plural": "die Jahreszeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0078",
+"l": "A2",
+"de": "die Kindheit",
+"en": "childhood",
+"plural": "die Kindheiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0079",
+"l": "A2",
+"de": "die Klimaanlage",
+"en": "air conditioning",
+"plural": "die Klimaanlagen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0080",
+"l": "A2",
+"de": "die Konkurrenz",
+"en": "competition",
+"plural": "die Konkurrenzen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0081",
+"l": "A2",
+"de": "die Lieferung",
+"en": "delivery",
+"plural": "die Lieferungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0082",
+"l": "A2",
+"de": "die Meldung",
+"en": "report / notification",
+"plural": "die Meldungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0083",
+"l": "A2",
+"de": "die Nachbarschaft",
+"en": "neighbourhood",
+"plural": "die Nachbarschaften",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0084",
+"l": "A2",
+"de": "die Nachfrage",
+"en": "demand / enquiry",
+"plural": "die Nachfragen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0085",
+"l": "A2",
+"de": "die Notwendigkeit",
+"en": "necessity",
+"plural": "die Notwendigkeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0086",
+"l": "A2",
+"de": "die Oberfläche",
+"en": "surface",
+"plural": "die Oberflächen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0087",
+"l": "A2",
+"de": "die Ordnung",
+"en": "order",
+"plural": "die Ordnungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0088",
+"l": "A2",
+"de": "die Organisation",
+"en": "organisation",
+"plural": "die Organisationen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0089",
+"l": "A2",
+"de": "die Partnerschaft",
+"en": "partnership",
+"plural": "die Partnerschaften",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0090",
+"l": "A2",
+"de": "die Pflicht",
+"en": "duty",
+"plural": "die Pflichten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0091",
+"l": "A2",
+"de": "die Planung",
+"en": "planning",
+"plural": "die Planungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0092",
+"l": "A2",
+"de": "die Prüfung",
+"en": "exam / test",
+"plural": "die Prüfungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0093",
+"l": "A2",
+"de": "die Qualität",
+"en": "quality",
+"plural": "die Qualitäten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0094",
+"l": "A2",
+"de": "die Regel",
+"en": "rule",
+"plural": "die Regeln",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0095",
+"l": "A2",
+"de": "die Reparatur",
+"en": "repair",
+"plural": "die Reparaturen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0096",
+"l": "A2",
+"de": "die Rückfahrt",
+"en": "return journey",
+"plural": "die Rückfahrten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0097",
+"l": "A2",
+"de": "die Ruhe",
+"en": "quiet / rest",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0098",
+"l": "A2",
+"de": "die Schwierigkeit",
+"en": "difficulty",
+"plural": "die Schwierigkeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0099",
+"l": "A2",
+"de": "die Situation",
+"en": "situation",
+"plural": "die Situationen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0100",
+"l": "A2",
+"de": "die Sozialversicherung",
+"en": "social insurance",
+"plural": "die Sozialversicherungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0101",
+"l": "A2",
+"de": "die Sorge",
+"en": "worry / concern",
+"plural": "die Sorgen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0102",
+"l": "A2",
+"de": "die Spannung",
+"en": "tension",
+"plural": "die Spannungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0103",
+"l": "A2",
+"de": "die Teilnahme",
+"en": "participation",
+"plural": "die Teilnahmen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0104",
+"l": "A2",
+"de": "die Tätigkeit",
+"en": "activity / occupation",
+"plural": "die Tätigkeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0105",
+"l": "A2",
+"de": "die Unterstützung",
+"en": "support",
+"plural": "die Unterstützungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0106",
+"l": "A2",
+"de": "die Unterhaltung",
+"en": "entertainment / conversation",
+"plural": "die Unterhaltungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0107",
+"l": "A2",
+"de": "die Ursache",
+"en": "cause",
+"plural": "die Ursachen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0108",
+"l": "A2",
+"de": "die Verbindung",
+"en": "connection",
+"plural": "die Verbindungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0109",
+"l": "A2",
+"de": "die Vereinbarung",
+"en": "agreement",
+"plural": "die Vereinbarungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0110",
+"l": "A2",
+"de": "die Vergangenheit",
+"en": "past",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0111",
+"l": "A2",
+"de": "die Vergünstigung",
+"en": "discount / benefit",
+"plural": "die Vergünstigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0112",
+"l": "A2",
+"de": "die Vorstellung",
+"en": "idea / introduction",
+"plural": "die Vorstellungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0113",
+"l": "A2",
+"de": "die Vorbereitung",
+"en": "preparation",
+"plural": "die Vorbereitungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0114",
+"l": "A2",
+"de": "die Wahl",
+"en": "choice / election",
+"plural": "die Wahlen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0115",
+"l": "A2",
+"de": "die Werbung",
+"en": "advertising",
+"plural": "die Werbungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0116",
+"l": "A2",
+"de": "die Werkstatt",
+"en": "workshop",
+"plural": "die Werkstätten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0117",
+"l": "A2",
+"de": "die Wirkung",
+"en": "effect",
+"plural": "die Wirkungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0118",
+"l": "A2",
+"de": "die Wohnungssuche",
+"en": "apartment search",
+"plural": "die Wohnungssuchen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0119",
+"l": "A2",
+"de": "die Zahlung",
+"en": "payment",
+"plural": "die Zahlungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0120",
+"l": "A2",
+"de": "die Zusammenarbeit",
+"en": "cooperation",
+"plural": "die Zusammenarbeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0121",
+"l": "A2",
+"de": "der Ablauf",
+"en": "process / sequence",
+"plural": "die Abläufe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0122",
+"l": "A2",
+"de": "der Alltag",
+"en": "everyday life",
+"plural": "die Alltage",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0123",
+"l": "A2",
+"de": "der Arbeitgeber",
+"en": "employer",
+"plural": "die Arbeitgeber",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0124",
+"l": "A2",
+"de": "der Arbeitnehmer",
+"en": "employee",
+"plural": "die Arbeitnehmer",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0125",
+"l": "A2",
+"de": "der Antragsteller",
+"en": "applicant",
+"plural": "die Antragsteller",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0126",
+"l": "A2",
+"de": "der Aufenthaltstitel",
+"en": "residence permit",
+"plural": "die Aufenthaltstitel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0127",
+"l": "A2",
+"de": "der Ausdruck",
+"en": "expression / printout",
+"plural": "die Ausdrücke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0128",
+"l": "A2",
+"de": "der Austausch",
+"en": "exchange",
+"plural": "die Austausche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0129",
+"l": "A2",
+"de": "der Bahnhofsvorplatz",
+"en": "station forecourt",
+"plural": "die Bahnhofsvorplätze",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0130",
+"l": "A2",
+"de": "der Beitrag",
+"en": "contribution / fee",
+"plural": "die Beiträge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0131",
+"l": "A2",
+"de": "der Betrieb",
+"en": "company / operation",
+"plural": "die Betriebe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0132",
+"l": "A2",
+"de": "der Bewerbungsbrief",
+"en": "application letter",
+"plural": "die Bewerbungsbriefe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0133",
+"l": "A2",
+"de": "der Bewohner",
+"en": "resident",
+"plural": "die Bewohner",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0134",
+"l": "A2",
+"de": "der Diebstahl",
+"en": "theft",
+"plural": "die Diebstähle",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0135",
+"l": "A2",
+"de": "der Eintritt",
+"en": "entrance / admission",
+"plural": "die Eintritte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0136",
+"l": "A2",
+"de": "der Elternabend",
+"en": "parents' evening",
+"plural": "die Elternabende",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0137",
+"l": "A2",
+"de": "der Empfang",
+"en": "reception",
+"plural": "die Empfänge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0138",
+"l": "A2",
+"de": "der Fahrgast",
+"en": "passenger",
+"plural": "die Fahrgäste",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0139",
+"l": "A2",
+"de": "der Fortschritt",
+"en": "progress",
+"plural": "die Fortschritte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0140",
+"l": "A2",
+"de": "der Gebrauch",
+"en": "use",
+"plural": "die Gebräuche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0141",
+"l": "A2",
+"de": "der Gedanke",
+"en": "thought",
+"plural": "die Gedanken",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0142",
+"l": "A2",
+"de": "der Gegensatz",
+"en": "opposite / contrast",
+"plural": "die Gegensätze",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0143",
+"l": "A2",
+"de": "der Gegenstand",
+"en": "object",
+"plural": "die Gegenstände",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0144",
+"l": "A2",
+"de": "der Gewinn",
+"en": "profit / win",
+"plural": "die Gewinne",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0145",
+"l": "A2",
+"de": "der Hausarzt",
+"en": "family doctor",
+"plural": "die Hausärzte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0146",
+"l": "A2",
+"de": "der Inhalt",
+"en": "content",
+"plural": "die Inhalte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0147",
+"l": "A2",
+"de": "der Kundendienst",
+"en": "customer service",
+"plural": "die Kundendienste",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0148",
+"l": "A2",
+"de": "der Lohn",
+"en": "wage",
+"plural": "die Löhne",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0149",
+"l": "A2",
+"de": "der Nachteil",
+"en": "disadvantage",
+"plural": "die Nachteile",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0150",
+"l": "A2",
+"de": "der Notfall",
+"en": "emergency",
+"plural": "die Notfälle",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0151",
+"l": "A2",
+"de": "der Ratschlag",
+"en": "piece of advice",
+"plural": "die Ratschläge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0152",
+"l": "A2",
+"de": "der Schaden",
+"en": "damage",
+"plural": "die Schäden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0153",
+"l": "A2",
+"de": "der Schalter",
+"en": "counter / switch",
+"plural": "die Schalter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0154",
+"l": "A2",
+"de": "der Schwerpunkt",
+"en": "focus",
+"plural": "die Schwerpunkte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0155",
+"l": "A2",
+"de": "der Tarif",
+"en": "rate / tariff",
+"plural": "die Tarife",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0156",
+"l": "A2",
+"de": "der Vorteil",
+"en": "advantage",
+"plural": "die Vorteile",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0157",
+"l": "A2",
+"de": "der Vertrag",
+"en": "contract",
+"plural": "die Verträge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0158",
+"l": "A2",
+"de": "das Angebot",
+"en": "offer",
+"plural": "die Angebote",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0159",
+"l": "A2",
+"de": "das Arbeitsamt",
+"en": "employment office",
+"plural": "die Arbeitsämter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0160",
+"l": "A2",
+"de": "das Arbeitslosengeld",
+"en": "unemployment benefit",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0161",
+"l": "A2",
+"de": "das Ereignis",
+"en": "event",
+"plural": "die Ereignisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0162",
+"l": "A2",
+"de": "das Erlebnis",
+"en": "experience",
+"plural": "die Erlebnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0163",
+"l": "A2",
+"de": "das Fahrradgeschäft",
+"en": "bike shop",
+"plural": "die Fahrradgeschäfte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0164",
+"l": "A2",
+"de": "das Formular",
+"en": "form",
+"plural": "die Formulare",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0165",
+"l": "A2",
+"de": "das Gepäck",
+"en": "luggage",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0166",
+"l": "A2",
+"de": "das Gehalt",
+"en": "salary",
+"plural": "die Gehälter",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0167",
+"l": "A2",
+"de": "das Gerät",
+"en": "device",
+"plural": "die Geräte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0168",
+"l": "A2",
+"de": "das Mitglied",
+"en": "member",
+"plural": "die Mitglieder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0169",
+"l": "A2",
+"de": "das Praktikum",
+"en": "internship",
+"plural": "die Praktika",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0170",
+"l": "A2",
+"de": "das Recht",
+"en": "right / law",
+"plural": "die Rechte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0171",
+"l": "A2",
+"de": "das Reisebüro",
+"en": "travel agency",
+"plural": "die Reisebüros",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0172",
+"l": "A2",
+"de": "das Risiko",
+"en": "risk",
+"plural": "die Risiken",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0173",
+"l": "A2",
+"de": "das Schild",
+"en": "sign",
+"plural": "die Schilder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0174",
+"l": "A2",
+"de": "das Thema",
+"en": "topic",
+"plural": "die Themen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0175",
+"l": "A2",
+"de": "das Verhalten",
+"en": "behaviour",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0176",
+"l": "A2",
+"de": "das Verhältnis",
+"en": "relationship / ratio",
+"plural": "die Verhältnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-a2-0177",
+"l": "A2",
+"de": "das Werkzeug",
+"en": "tool",
+"plural": "die Werkzeuge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0001",
+"l": "B1",
+"de": "die Abhängigkeit",
+"en": "dependence",
+"plural": "die Abhängigkeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0002",
+"l": "B1",
+"de": "die Absprache",
+"en": "arrangement",
+"plural": "die Absprachen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0003",
+"l": "B1",
+"de": "die Auseinandersetzung",
+"en": "dispute / discussion",
+"plural": "die Auseinandersetzungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0004",
+"l": "B1",
+"de": "die Auswirkung",
+"en": "effect / impact",
+"plural": "die Auswirkungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0005",
+"l": "B1",
+"de": "die Belastung",
+"en": "burden / strain",
+"plural": "die Belastungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0006",
+"l": "B1",
+"de": "die Bemühung",
+"en": "effort",
+"plural": "die Bemühungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0007",
+"l": "B1",
+"de": "die Berechtigung",
+"en": "authorization / entitlement",
+"plural": "die Berechtigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0008",
+"l": "B1",
+"de": "die Beschwerde",
+"en": "complaint",
+"plural": "die Beschwerden",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0009",
+"l": "B1",
+"de": "die Bestätigung",
+"en": "confirmation",
+"plural": "die Bestätigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0010",
+"l": "B1",
+"de": "die Bewältigung",
+"en": "coping / handling",
+"plural": "die Bewältigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0011",
+"l": "B1",
+"de": "die Branche",
+"en": "industry / sector",
+"plural": "die Branchen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0012",
+"l": "B1",
+"de": "die Demokratie",
+"en": "democracy",
+"plural": "die Demokratien",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0013",
+"l": "B1",
+"de": "die Dienstleistung",
+"en": "service",
+"plural": "die Dienstleistungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0014",
+"l": "B1",
+"de": "die Diskussion",
+"en": "discussion",
+"plural": "die Diskussionen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0015",
+"l": "B1",
+"de": "die Drohung",
+"en": "threat",
+"plural": "die Drohungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0016",
+"l": "B1",
+"de": "die Eigenständigkeit",
+"en": "independence",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0017",
+"l": "B1",
+"de": "die Einstellung",
+"en": "attitude / setting / recruitment",
+"plural": "die Einstellungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0018",
+"l": "B1",
+"de": "die Einschränkung",
+"en": "restriction",
+"plural": "die Einschränkungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0019",
+"l": "B1",
+"de": "die Enttäuschung",
+"en": "disappointment",
+"plural": "die Enttäuschungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0020",
+"l": "B1",
+"de": "die Entstehung",
+"en": "origin / emergence",
+"plural": "die Entstehungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0021",
+"l": "B1",
+"de": "die Erreichbarkeit",
+"en": "accessibility",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0022",
+"l": "B1",
+"de": "die Erstattung",
+"en": "reimbursement",
+"plural": "die Erstattungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0023",
+"l": "B1",
+"de": "die Erweiterung",
+"en": "extension",
+"plural": "die Erweiterungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0024",
+"l": "B1",
+"de": "die Existenz",
+"en": "existence",
+"plural": "die Existenzen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0025",
+"l": "B1",
+"de": "die Feststellung",
+"en": "finding / determination",
+"plural": "die Feststellungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0026",
+"l": "B1",
+"de": "die Finanzierung",
+"en": "financing",
+"plural": "die Finanzierungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0027",
+"l": "B1",
+"de": "die Flüchtlingshilfe",
+"en": "refugee aid",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0028",
+"l": "B1",
+"de": "die Handlung",
+"en": "action / plot",
+"plural": "die Handlungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0029",
+"l": "B1",
+"de": "die Haftung",
+"en": "liability",
+"plural": "die Haftungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0030",
+"l": "B1",
+"de": "die Haltung",
+"en": "attitude / posture",
+"plural": "die Haltungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0031",
+"l": "B1",
+"de": "die Herstellung",
+"en": "production",
+"plural": "die Herstellungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0032",
+"l": "B1",
+"de": "die Infrastruktur",
+"en": "infrastructure",
+"plural": "die Infrastrukturen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0033",
+"l": "B1",
+"de": "die Integration",
+"en": "integration",
+"plural": "die Integrationen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0034",
+"l": "B1",
+"de": "die Investition",
+"en": "investment",
+"plural": "die Investitionen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0035",
+"l": "B1",
+"de": "die Kampagne",
+"en": "campaign",
+"plural": "die Kampagnen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0036",
+"l": "B1",
+"de": "die Kündigungsfrist",
+"en": "notice period",
+"plural": "die Kündigungsfristen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0037",
+"l": "B1",
+"de": "die Lebensbedingung",
+"en": "living condition",
+"plural": "die Lebensbedingungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0038",
+"l": "B1",
+"de": "die Lebensqualität",
+"en": "quality of life",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0039",
+"l": "B1",
+"de": "die Mitteilung",
+"en": "notification",
+"plural": "die Mitteilungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0040",
+"l": "B1",
+"de": "die Öffentlichkeit",
+"en": "public / public sphere",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0041",
+"l": "B1",
+"de": "die Perspektive",
+"en": "perspective",
+"plural": "die Perspektiven",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0042",
+"l": "B1",
+"de": "die Produktion",
+"en": "production",
+"plural": "die Produktionen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0043",
+"l": "B1",
+"de": "die Qualifikation",
+"en": "qualification",
+"plural": "die Qualifikationen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0044",
+"l": "B1",
+"de": "die Rückmeldung",
+"en": "feedback",
+"plural": "die Rückmeldungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0045",
+"l": "B1",
+"de": "die Rücksichtnahme",
+"en": "consideration",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0046",
+"l": "B1",
+"de": "die Schätzung",
+"en": "estimate",
+"plural": "die Schätzungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0047",
+"l": "B1",
+"de": "die Selbstständigkeit",
+"en": "self-employment / independence",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0048",
+"l": "B1",
+"de": "die Selbstverständlichkeit",
+"en": "obviousness",
+"plural": "die Selbstverständlichkeiten",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0049",
+"l": "B1",
+"de": "die Steuer",
+"en": "tax",
+"plural": "die Steuern",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0050",
+"l": "B1",
+"de": "die Stellungnahme",
+"en": "statement / comment",
+"plural": "die Stellungnahmen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0051",
+"l": "B1",
+"de": "die Struktur",
+"en": "structure",
+"plural": "die Strukturen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0052",
+"l": "B1",
+"de": "die Tatsache",
+"en": "fact",
+"plural": "die Tatsachen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0053",
+"l": "B1",
+"de": "die Teilnahmebedingung",
+"en": "participation requirement",
+"plural": "die Teilnahmebedingungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0054",
+"l": "B1",
+"de": "die Umfrage",
+"en": "survey",
+"plural": "die Umfragen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0055",
+"l": "B1",
+"de": "die Umsetzung",
+"en": "implementation",
+"plural": "die Umsetzungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0056",
+"l": "B1",
+"de": "die Vereinbarkeit",
+"en": "compatibility",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0057",
+"l": "B1",
+"de": "die Verfügbarkeit",
+"en": "availability",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0058",
+"l": "B1",
+"de": "die Verhandlung",
+"en": "negotiation",
+"plural": "die Verhandlungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0059",
+"l": "B1",
+"de": "die Verpflichtung",
+"en": "obligation",
+"plural": "die Verpflichtungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0060",
+"l": "B1",
+"de": "die Veröffentlichung",
+"en": "publication",
+"plural": "die Veröffentlichungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0061",
+"l": "B1",
+"de": "die Verteidigung",
+"en": "defence",
+"plural": "die Verteidigungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0062",
+"l": "B1",
+"de": "die Verteilung",
+"en": "distribution",
+"plural": "die Verteilungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0063",
+"l": "B1",
+"de": "die Vertretung",
+"en": "representation",
+"plural": "die Vertretungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0064",
+"l": "B1",
+"de": "die Wahrnehmung",
+"en": "perception",
+"plural": "die Wahrnehmungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0065",
+"l": "B1",
+"de": "die Wertschätzung",
+"en": "appreciation",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0066",
+"l": "B1",
+"de": "die Wirtschaft",
+"en": "economy",
+"plural": "die Wirtschaften",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0067",
+"l": "B1",
+"de": "die Zufriedenheit",
+"en": "satisfaction",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0068",
+"l": "B1",
+"de": "die Zustimmung",
+"en": "agreement / approval",
+"plural": "die Zustimmungen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0069",
+"l": "B1",
+"de": "der Anspruch",
+"en": "claim / entitlement",
+"plural": "die Ansprüche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0070",
+"l": "B1",
+"de": "der Anstieg",
+"en": "increase",
+"plural": "die Anstiege",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0071",
+"l": "B1",
+"de": "der Anteil",
+"en": "share / proportion",
+"plural": "die Anteile",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0072",
+"l": "B1",
+"de": "der Ansatz",
+"en": "approach",
+"plural": "die Ansätze",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0073",
+"l": "B1",
+"de": "der Anwohner",
+"en": "local resident",
+"plural": "die Anwohner",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0074",
+"l": "B1",
+"de": "der Arbeitgeberverband",
+"en": "employers' association",
+"plural": "die Arbeitgeberverbände",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0075",
+"l": "B1",
+"de": "der Ausgleich",
+"en": "compensation / balance",
+"plural": "die Ausgleiche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0076",
+"l": "B1",
+"de": "der Ausschluss",
+"en": "exclusion",
+"plural": "die Ausschlüsse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0077",
+"l": "B1",
+"de": "der Bestandteil",
+"en": "component",
+"plural": "die Bestandteile",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0078",
+"l": "B1",
+"de": "der Beweis",
+"en": "proof",
+"plural": "die Beweise",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0079",
+"l": "B1",
+"de": "der Bezug",
+"en": "reference / relation",
+"plural": "die Bezüge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0080",
+"l": "B1",
+"de": "der Datenschutz",
+"en": "data protection",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0081",
+"l": "B1",
+"de": "der Durchbruch",
+"en": "breakthrough",
+"plural": "die Durchbrüche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0082",
+"l": "B1",
+"de": "der Engpass",
+"en": "bottleneck / shortage",
+"plural": "die Engpässe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0083",
+"l": "B1",
+"de": "der Entwurf",
+"en": "draft / design",
+"plural": "die Entwürfe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0084",
+"l": "B1",
+"de": "der Erwerb",
+"en": "acquisition",
+"plural": "die Erwerbe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0085",
+"l": "B1",
+"de": "der Fachkräftemangel",
+"en": "shortage of skilled workers",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0086",
+"l": "B1",
+"de": "der Fachbereich",
+"en": "department / field",
+"plural": "die Fachbereiche",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0087",
+"l": "B1",
+"de": "der Faktor",
+"en": "factor",
+"plural": "die Faktoren",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0088",
+"l": "B1",
+"de": "der Fehltritt",
+"en": "misstep",
+"plural": "die Fehltritte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0089",
+"l": "B1",
+"de": "der Hintergrund",
+"en": "background",
+"plural": "die Hintergründe",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0090",
+"l": "B1",
+"de": "der Konsum",
+"en": "consumption",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0091",
+"l": "B1",
+"de": "der Mangel",
+"en": "shortage / lack",
+"plural": "die Mängel",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0092",
+"l": "B1",
+"de": "der Nachweis",
+"en": "proof / evidence",
+"plural": "die Nachweise",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0093",
+"l": "B1",
+"de": "der Nutzen",
+"en": "benefit / use",
+"plural": "die Nutzen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0094",
+"l": "B1",
+"de": "der Rückgang",
+"en": "decline",
+"plural": "die Rückgänge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0095",
+"l": "B1",
+"de": "der Sachverhalt",
+"en": "state of affairs",
+"plural": "die Sachverhalte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0096",
+"l": "B1",
+"de": "der Standpunkt",
+"en": "point of view",
+"plural": "die Standpunkte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0097",
+"l": "B1",
+"de": "der Zugang",
+"en": "access",
+"plural": "die Zugänge",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0098",
+"l": "B1",
+"de": "das Ansehen",
+"en": "reputation",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0099",
+"l": "B1",
+"de": "das Anzeichen",
+"en": "sign / indication",
+"plural": "die Anzeichen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0100",
+"l": "B1",
+"de": "das Arbeitsverhältnis",
+"en": "employment relationship",
+"plural": "die Arbeitsverhältnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0101",
+"l": "B1",
+"de": "das Bedürfnis",
+"en": "need",
+"plural": "die Bedürfnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0102",
+"l": "B1",
+"de": "das Bewusstsein",
+"en": "awareness",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0103",
+"l": "B1",
+"de": "das Einkommen",
+"en": "income",
+"plural": "die Einkommen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0104",
+"l": "B1",
+"de": "das Engagement",
+"en": "commitment",
+"plural": "die Engagements",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0105",
+"l": "B1",
+"de": "das Entgelt",
+"en": "remuneration",
+"plural": "die Entgelte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0106",
+"l": "B1",
+"de": "das Erfordernis",
+"en": "requirement",
+"plural": "die Erfordernisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0107",
+"l": "B1",
+"de": "das Fachwissen",
+"en": "expert knowledge",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0108",
+"l": "B1",
+"de": "das Fehlverhalten",
+"en": "misconduct",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0109",
+"l": "B1",
+"de": "das Gleichgewicht",
+"en": "balance",
+"plural": "die Gleichgewichte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0110",
+"l": "B1",
+"de": "das Grundrecht",
+"en": "fundamental right",
+"plural": "die Grundrechte",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0111",
+"l": "B1",
+"de": "das Handeln",
+"en": "action / conduct",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0112",
+"l": "B1",
+"de": "das Hindernis",
+"en": "obstacle",
+"plural": "die Hindernisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0113",
+"l": "B1",
+"de": "das Interesse",
+"en": "interest",
+"plural": "die Interessen",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0114",
+"l": "B1",
+"de": "das Kaufverhalten",
+"en": "consumer behaviour",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0115",
+"l": "B1",
+"de": "das Leitbild",
+"en": "guiding principle",
+"plural": "die Leitbilder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0116",
+"l": "B1",
+"de": "das Merkmal",
+"en": "characteristic",
+"plural": "die Merkmale",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0117",
+"l": "B1",
+"de": "das Netzwerk",
+"en": "network",
+"plural": "die Netzwerke",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0118",
+"l": "B1",
+"de": "das Potenzial",
+"en": "potential",
+"plural": "die Potenziale",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0119",
+"l": "B1",
+"de": "das Rechtssystem",
+"en": "legal system",
+"plural": "die Rechtssysteme",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0120",
+"l": "B1",
+"de": "das Schicksal",
+"en": "fate",
+"plural": "die Schicksale",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0121",
+"l": "B1",
+"de": "das Selbstbewusstsein",
+"en": "self-confidence",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0122",
+"l": "B1",
+"de": "das Spannungsfeld",
+"en": "area of tension",
+"plural": "die Spannungsfelder",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0123",
+"l": "B1",
+"de": "das Verständnis",
+"en": "understanding",
+"plural": "die Verständnisse",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0124",
+"l": "B1",
+"de": "das Vorhaben",
+"en": "plan / project",
+"plural": "die Vorhaben",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0125",
+"l": "B1",
+"de": "das Vorurteil",
+"en": "prejudice",
+"plural": "die Vorurteile",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0126",
+"l": "B1",
+"de": "das Wachstum",
+"en": "growth",
+"plural": "die Wachstümer",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0127",
+"l": "B1",
+"de": "das Wohlbefinden",
+"en": "well-being",
+"plural": "die -",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0128",
+"l": "B1",
+"de": "das Ziel",
+"en": "goal",
+"plural": "die Ziele",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0129",
+"l": "B1",
+"de": "abhängig",
+"en": "dependent",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0130",
+"l": "B1",
+"de": "angemessen",
+"en": "appropriate",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0131",
+"l": "B1",
+"de": "anspruchsvoll",
+"en": "demanding",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0132",
+"l": "B1",
+"de": "arbeitslos",
+"en": "unemployed",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0133",
+"l": "B1",
+"de": "aufmerksam",
+"en": "attentive",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0134",
+"l": "B1",
+"de": "ausreichend",
+"en": "sufficient",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0135",
+"l": "B1",
+"de": "begrenzt",
+"en": "limited",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0136",
+"l": "B1",
+"de": "belastbar",
+"en": "resilient",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0137",
+"l": "B1",
+"de": "beträchtlich",
+"en": "considerable",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0138",
+"l": "B1",
+"de": "bewusst",
+"en": "aware / conscious",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0139",
+"l": "B1",
+"de": "deutlich",
+"en": "clear / distinct",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0140",
+"l": "B1",
+"de": "dringend",
+"en": "urgent",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0141",
+"l": "B1",
+"de": "durchschnittlich",
+"en": "average",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0142",
+"l": "B1",
+"de": "eigenständig",
+"en": "independent",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0143",
+"l": "B1",
+"de": "eindeutig",
+"en": "unambiguous",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0144",
+"l": "B1",
+"de": "einheitlich",
+"en": "uniform / consistent",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0145",
+"l": "B1",
+"de": "erheblich",
+"en": "considerable",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0146",
+"l": "B1",
+"de": "erfolgreich",
+"en": "successful",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0147",
+"l": "B1",
+"de": "erforderlich",
+"en": "necessary / required",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0148",
+"l": "B1",
+"de": "fair",
+"en": "fair",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0149",
+"l": "B1",
+"de": "gemeinsam",
+"en": "joint / together",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0150",
+"l": "B1",
+"de": "gerecht",
+"en": "fair / just",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0151",
+"l": "B1",
+"de": "gesellschaftlich",
+"en": "social",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0152",
+"l": "B1",
+"de": "grundsätzlich",
+"en": "fundamental / generally",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0153",
+"l": "B1",
+"de": "hilfreich",
+"en": "helpful",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0154",
+"l": "B1",
+"de": "individuell",
+"en": "individual",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0155",
+"l": "B1",
+"de": "langfristig",
+"en": "long-term",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0156",
+"l": "B1",
+"de": "leistungsfähig",
+"en": "capable / efficient",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0157",
+"l": "B1",
+"de": "nachhaltig",
+"en": "sustainable",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0158",
+"l": "B1",
+"de": "offensichtlich",
+"en": "obvious",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0159",
+"l": "B1",
+"de": "persönlich",
+"en": "personal",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0160",
+"l": "B1",
+"de": "rechtzeitig",
+"en": "in good time",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0161",
+"l": "B1",
+"de": "regelmäßig",
+"en": "regularly",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0162",
+"l": "B1",
+"de": "sinnvoll",
+"en": "sensible / meaningful",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0163",
+"l": "B1",
+"de": "sozial",
+"en": "social",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0164",
+"l": "B1",
+"de": "tatsächlich",
+"en": "actually",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0165",
+"l": "B1",
+"de": "unabhängig",
+"en": "independent",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0166",
+"l": "B1",
+"de": "vergleichbar",
+"en": "comparable",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0167",
+"l": "B1",
+"de": "vermutlich",
+"en": "presumably",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0168",
+"l": "B1",
+"de": "vernünftig",
+"en": "reasonable",
+"plural": "",
+"ex": "",
+"exen": ""
+},
+{
+"id": "bulk-b1-0169",
+"l": "B1",
+"de": "wirtschaftlich",
+"en": "economic",
+"plural": "",
+"ex": "",
+"exen": ""
+}
+]];
 const KEY="deutschDaily_v1";
 const DAY=86400000;
 let state=loadState(),current=null,flipped=false,sessionSeen=0,sessionMissed=new Set(),sessionDone=new Set();
@@ -140,12 +5291,12 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function dailyReset(){if(state.day!==today()){state.day=today();state.todayCount=0;save()}}
 function record(w){return state.cards[w.id]||(state.cards[w.id]={box:0,due:0,seen:0,wrong:0,mastered:false})}
 function dueWords(){dailyReset();let lev=document.getElementById("levelSelect").value;return WORDS.filter(w=>(lev==="ALL"||w.l===lev)&&(!record(w).due||record(w).due<=Date.now()))}
-function nextCard(){let list=dueWords();if(!list.length){current=null;renderCard();return}list.sort((a,b)=>{let aa=record(a),bb=record(b);return (aa.due||0)-(bb.due||0)});current=list[0];flipped=false;renderCard()}
+function nextCard(){let list=dueWords();if(!list.length){current=null;renderCard();return}for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}current=list[0];flipped=false;renderCard()}
 function renderCard(){
  const area=document.getElementById("cardArea");
  if(!current){area.innerHTML='<div class="flashcard"><div class="empty"><b>All caught up! 🎉</b>No cards are due in this level right now. Come back later, or choose another level.</div></div>';document.getElementById("cardCount").textContent="Session complete";return}
  const dir=document.getElementById("directionSelect").value,front=dir==="de-en"?current.de:current.en,back=dir==="de-en"?current.en:current.de;
- area.innerHTML=`<div class="flashcard"><div class="eyebrow">${current.l} · ${flipped?"ANSWER":"WHAT DOES THIS MEAN?"}</div><div class="word">${esc(front)}</div><div class="hint">${flipped?"":"Try to remember before revealing the answer."}</div><div class="answer ${flipped?"show":""}"><div class="translation">${esc(back)}</div>${current.plural?`<div class="meta">Plural: ${esc(current.plural)}</div>`:""}<div class="example"><b>${esc(current.ex)}</b><em>${esc(current.exen)}</em></div></div></div>${flipped?'<div class="actions"><button class="btn missed" id="missBtn">✕ Missed it</button><button class="btn got" id="gotBtn">✓ Got it</button></div>':'<button class="btn primary" id="showBtn">Show answer</button>'}`;
+ area.innerHTML=`<div class="flashcard"><div class="eyebrow">${current.l} · ${flipped?"ANSWER":"WHAT DOES THIS MEAN?"}</div><div class="word">${esc(front)}</div><div class="hint">${flipped?"":"Try to remember before revealing the answer."}</div><div class="answer ${flipped?"show":""}"><div class="translation">${esc(back)}</div>${current.plural?`<div class="meta">Plural: ${esc(current.plural)}</div>`:""}${current.ex?`<div class="example"><b>${esc(current.ex)}</b><em>${esc(current.exen)}</em></div>`:""}</div></div>${flipped?'<div class="actions"><button class="btn missed" id="missBtn">✕ Missed it</button><button class="btn got" id="gotBtn">✓ Got it</button></div>':'<button class="btn primary" id="showBtn">Show answer</button>'}`;
  document.getElementById("showBtn")?.addEventListener("click",()=>{flipped=true;renderCard()});
  document.getElementById("missBtn")?.addEventListener("click",()=>answer(false));
  document.getElementById("gotBtn")?.addEventListener("click",()=>answer(true));
@@ -153,7 +5304,7 @@ function renderCard(){
 }
 function answer(correct){
  let r=record(current);r.seen++;state.reviewed++;state.todayCount++;sessionSeen++;
- if(correct){r.box=Math.min(6,r.box+1);r.wrong=Math.max(0,r.wrong-1);r.mastered=r.box>=5;r.due=Date.now()+[1,3,7,14,30,60][r.box-1]*DAY;sessionDone.add(current.id)}
+ if(correct){r.box=Math.min(5,r.box+1);r.wrong=Math.max(0,r.wrong-1);r.mastered=r.box>=5;r.due=Date.now()+[1,3,7,14,30,60][r.box]*DAY;sessionDone.add(current.id)}
  else{r.box=0;r.wrong++;r.mastered=false;r.due=Date.now()+2*60*1000;state.missed++;sessionMissed.add(current.id)}
  save();updateStats();nextCard();
 }
@@ -163,7 +5314,7 @@ function updateStats(){
  document.getElementById("goalLabel").textContent=state.goal;document.getElementById("goalBar").style.width=Math.min(100,state.todayCount/state.goal*100)+"%";
  document.getElementById("pReviewed").textContent=state.reviewed;document.getElementById("pMastered").textContent=mastered;document.getElementById("pMissed").textContent=state.missed;document.getElementById("goalBig").textContent=state.goal;document.getElementById("goalInput").value=state.goal;
 }
-function renderWords(){let lev=document.getElementById("wordLevel").value,sort=document.getElementById("wordSort").value;let a=WORDS.filter(w=>lev==="ALL"||w.l===lev);a.sort((x,y)=>sort==="alpha"?x.de.localeCompare(y.de):x.l.localeCompare(y.l)||x.de.localeCompare(y.de));document.getElementById("wordList").innerHTML=a.map(w=>`<div class="listitem"><div><b>${esc(w.de)}</b><small>${esc(w.en)}${w.plural?" · "+esc(w.plural):""}</small></div><span class="tag">${w.l}</span></div>`).join("")}
+function renderWords(){let lev=document.getElementById("wordLevel").value,sort=document.getElementById("wordSort").value;let a=WORDS.filter(w=>lev==="ALL"||w.l===lev);document.getElementById("vocabCount").textContent=`${a.length} cards · ${lev==="ALL"?"A1–B1":lev} · A–Z library`;a.sort((x,y)=>sort==="alpha"?x.de.localeCompare(y.de):x.l.localeCompare(y.l)||x.de.localeCompare(y.de));document.getElementById("wordList").innerHTML=a.map(w=>`<div class="listitem"><div><b>${esc(w.de)}</b><small>${esc(w.en)}${w.plural?" · "+esc(w.plural):""}</small></div><span class="tag">${w.l}</span></div>`).join("")}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));if(b.dataset.tab==="words")renderWords()}));
 document.getElementById("levelSelect").addEventListener("change",()=>{sessionSeen=0;nextCard();updateStats()});
@@ -172,6 +5323,16 @@ document.getElementById("wordLevel").addEventListener("change",renderWords);docu
 document.getElementById("goalInput").addEventListener("change",e=>{state.goal=Math.max(1,Math.min(100,Number(e.target.value)||10));save();updateStats()});
 document.getElementById("resetBtn").addEventListener("click",()=>{if(confirm("Delete all Deutsch Daily progress on this device?")){localStorage.removeItem(KEY);state=loadState();sessionSeen=0;updateStats();nextCard()}});
 updateStats();renderWords();nextCard();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+function updateOfflineStatus(){
+ const el=document.getElementById("offlineStatus");
+ if(!el)return;
+ if(!navigator.onLine){el.textContent="You are offline. Flashcards and saved progress are available on this device.";}
+ else if("serviceWorker" in navigator){el.textContent="Online. This app caches the complete flashcard collection for offline use after the service worker finishes installing. Open once online, then test in Airplane Mode.";}
+ else{el.textContent="Offline caching requires opening this app from its HTTPS website in Safari.";}
+}
+window.addEventListener("online",updateOfflineStatus);window.addEventListener("offline",updateOfflineStatus);updateOfflineStatus();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("./sw.js").then(()=>updateOfflineStatus()).catch(()=>{const el=document.getElementById("offlineStatus");if(el)el.textContent="Offline setup could not start. Check that the site is served over HTTPS and reload while online.";});
+}
 </script>
 </body></html>
